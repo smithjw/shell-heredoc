@@ -1,11 +1,10 @@
 const assert = require('assert');
 const { findBlocks, getBlockText } = require('../src/heredoc');
 
-// Minimal stand-in for a vscode TextDocument: just what heredoc.js touches.
-function fakeDoc(text) {
-    const lines = text.split('\n');
-    return { lineCount: lines.length, lineAt: (i) => ({ text: lines[i] }) };
-}
+const { fakeDoc } = require('./helpers');
+
+const tagsIn = (...lines) => findBlocks(fakeDoc(lines.join('\n'))).map(b => b.tag);
+const BROKEN_JSON = ['cat <<JSON', '{"a": }', 'JSON'];
 
 describe('heredoc.findBlocks', () => {
     it('finds a simple block and reports body line range', () => {
@@ -27,7 +26,6 @@ describe('heredoc.findBlocks', () => {
 
     it('returns no block for an unterminated heredoc (and stays linear)', () => {
         // 50k unclosed start lines: O(N^2) would rescan to EOF each time and hang.
-        // The linear scan breaks on the first unterminated opener.
         const doc = fakeDoc(Array(50000).fill('cat <<JSON').join('\n'));
         const start = Date.now();
         const blocks = findBlocks(doc);
@@ -53,6 +51,66 @@ describe('heredoc.findBlocks', () => {
         assert.deepStrictEqual(blocks.map(b => b.tag), ['JSON', 'PY']);
         assert.strictEqual(blocks[1].startLine, 5);
     });
+
+    describe('is not thrown off by text that only looks like a heredoc', () => {
+        const decoys = {
+            'a comment': ['# usage: cat <<JSON'],
+            'a trailing comment': ["echo hi # don't use <<JSON"],
+            'a here-string': ['jq . <<< JSON'],
+            'a here-string without a space': ['jq . <<<JSON'],
+            'the body of another heredoc': ['cat <<EOF', "it's like: cat <<JSON", 'EOF'],
+            'the body of a heredoc with a quoted or odd delimiter': ['cat <<"END-1"', 'cat <<JSON', 'END-1', 'cat <<\\X', '<<JSON', 'X'],
+            'a longer tag': ['cat <<JSON_DATA', 'text', 'JSON_DATA'],
+            'a longer tag that is never closed': ['cat <<JS_X', 'text'],
+            'a hyphenated tag': ['cat <<JSON-DATA', 'text', 'JSON-DATA'],
+            'single quotes': ["echo 'cat <<JSON'"],
+            'double quotes': ['echo "cat <<JSON"'],
+            'a multi-line string': ['echo "', 'cat <<JSON', '"'],
+            'an arithmetic shift': ['(( x = 1 << JSON ))', 'y=$(( (1 << JSON) + 2 ))'],
+            'an unterminated heredoc': ['cat <<YAML', 'a: 1'],
+            'an unbalanced quote': ['echo "oops'],
+            'an unbalanced apostrophe before balanced ones': ["echo don't", "echo 'fine'", "echo 'fine'"],
+            'quotes in parameter expansions': ['a="${x:-it\'s}" b="${x#\'"\'}" c=${x//\\"/} d=${#x}'],
+            'an ANSI-C string': ["IFS=$'\\'' read -r x"]
+        };
+        for (const [name, lines] of Object.entries(decoys)) {
+            it(name, () => {
+                const doc = fakeDoc([...lines, ...BROKEN_JSON].join('\n'));
+                const found = findBlocks(doc).map(b => [b.tag, getBlockText(doc, b)]);
+                assert.deepStrictEqual(found, [['JSON', BROKEN_JSON[1]]]);
+            });
+        }
+    });
+
+    it('finds heredocs inside quoted and nested command substitutions', () => {
+        assert.deepStrictEqual(tagsIn('x="$(cat <<JSON', '{}', 'JSON', ')"', 'y=`cat <<PY', '1', 'PY', '`', ...BROKEN_JSON), ['JSON', 'PY', 'JSON']);
+        assert.deepStrictEqual(tagsIn('x="$(case "$1" in', '  a) cat <<YAML', "it's: 1", 'YAML', '  ;;', 'esac)"', ...BROKEN_JSON), ['YAML', 'JSON']);
+        assert.deepStrictEqual(tagsIn('((cat <<A; true) | cat)', 'A', ...BROKEN_JSON), ['JSON']);
+    });
+
+    it('handles several heredocs on one line', () => {
+        const doc = fakeDoc(['diff <(cat <<JSON) <(cat <<YAML)', '{}', 'JSON', 'a: 1', 'YAML'].join('\n'));
+        assert.deepStrictEqual(findBlocks(doc).map(b => [b.tag, b.startLine, b.endLine]), [['JSON', 1, 2], ['YAML', 3, 4]]);
+    });
+
+    it('starts the body after a command that continues past the opener line', () => {
+        for (const rest of [["| jq '", ".a'"], ['\\', '| jq .a']]) {
+            const doc = fakeDoc([`cat <<JSON ${rest[0]}`, rest[1], '{}', 'JSON'].join('\n'));
+            assert.deepStrictEqual(findBlocks(doc).map(b => [b.startLine, b.endLine]), [[2, 3]]);
+        }
+    });
+
+    it('reports whether the delimiter was quoted', () => {
+        const quoted = (opener) => findBlocks(fakeDoc([opener, '{}', 'JSON'].join('\n')))[0].quoted;
+        assert.strictEqual(quoted('cat <<JSON'), false);
+        for (const opener of ["cat << 'JSON'", 'cat <<"JSON"', 'cat <<\\JSON']) assert.strictEqual(quoted(opener), true);
+    });
+
+    it('prefers an exact closing delimiter but tolerates a badly indented one', () => {
+        const end = (...lines) => findBlocks(fakeDoc(['cat <<JSON', ...lines].join('\n')))[0].endLine;
+        assert.strictEqual(end('  JSON', 'JSON'), 2);
+        assert.strictEqual(end('{}', '  JSON', 'echo'), 2);
+    });
 });
 
 describe('heredoc.getBlockText', () => {
@@ -60,12 +118,5 @@ describe('heredoc.getBlockText', () => {
         const doc = fakeDoc(['cat <<JSON', '{"a":1}', '  nested', 'JSON'].join('\n'));
         const [b] = findBlocks(doc);
         assert.strictEqual(getBlockText(doc, b), '{"a":1}\n  nested');
-    });
-
-    it('strips all leading tabs for <<- blocks (mirrors bash)', () => {
-        // bash <<- removes every leading tab from each body line, not just one.
-        const doc = fakeDoc(['cat <<-PY', '\t\tdef f():', '\t\t\treturn 1', 'PY'].join('\n'));
-        const [b] = findBlocks(doc);
-        assert.strictEqual(getBlockText(doc, b), 'def f():\nreturn 1');
     });
 });

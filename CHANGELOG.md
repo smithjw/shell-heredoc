@@ -4,6 +4,21 @@ All notable changes to the "shell-heredoc" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [Unreleased]
+
+### Changed
+
+- Unquoted heredocs are validated as the shell would expand them: `{"n": $COUNT}` is accepted, and `\\`, `\$` and `` \` `` are unescaped first. Quoted heredocs (`<<'JSON'`) are still validated exactly as written.
+- Diagnostics are cleared when a script is closed.
+
+### Fixed
+
+- Text that only looks like a heredoc, such as `<<JSON` in a comment, a string or another heredoc's body, or the here-string `<<< JSON`, no longer turns off validation for the rest of the file. Neither does a heredoc that is never closed.
+- `<<JSON_DATA` is no longer mistaken for `<<JSON`.
+- YAML local tags, such as CloudFormation's `!Ref` and `!Sub`, are no longer flagged.
+- Opening or editing several scripts in quick succession validates all of them, not just the last one. Scripts already open when the extension starts are validated too.
+- Errors in `<<-` heredocs are underlined in the right place when lines are indented with tabs.
+
 ## [0.3.1]
 
 ### Added

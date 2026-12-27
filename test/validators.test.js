@@ -67,6 +67,14 @@ describe('yaml.validate', () => {
     it('returns [] for valid YAML', () => {
         assert.deepStrictEqual(yaml.validate('a: 1\nb:\n  - x\n  - y\n'), []);
     });
+    it('accepts local tags on any kind of node', () => {
+        const cfn = 'a: !Ref B\nb: !GetAtt C.Arn\nc: !Join [",", [x, !Ref Y]]\nd: !If\n  - e\n  - !Sub "${f}"\ng: !Thing {h: 1}\n';
+        assert.deepStrictEqual(yaml.validate(cfn), []);
+    });
+    it('still flags errors inside tagged nodes and unknown standard tags', () => {
+        assert.strictEqual(yaml.validate('a: !Thing {b: 1, b: 2}\n').length, 1);
+        assert.strictEqual(yaml.validate('a: !!strr b\n').length, 1);
+    });
     it('flags invalid YAML', () => {
         const out = yaml.validate('a: [1, 2\nb: 3\n');
         assert.ok(out.length > 0);

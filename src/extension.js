@@ -1,5 +1,6 @@
 const vscode = require('vscode');
 const { findBlocks, getBlockText, TAG_TO_HANDLER } = require('./heredoc');
+const { validateBody } = require('./body');
 const { enabledFor, maxBytes } = require('./config');
 
 // JSON Language Service (full) for richer diagnostics
@@ -51,6 +52,7 @@ async function validateDoc(doc, collection, force = false) {
         const lastVersion = docVersionCache.get(doc.uri.toString());
         if (lastVersion === doc.version) return; // unchanged
     }
+    const version = doc.version;
     const diags = [];
     const cfg = vscode.workspace.getConfiguration();
     const limit = maxBytes(cfg);
@@ -68,12 +70,10 @@ async function validateDoc(doc, collection, force = false) {
             continue;
         }
         try {
-            const results = await Promise.resolve(validator(text));
+            const results = await validateBody(text, b, key, validator);
             for (const r of results) {
-                if (!r.range) continue;
-                const startLine = b.startLine + r.range.start.line;
-                const endLine = b.startLine + r.range.end.line;
-                const range = new vscode.Range(startLine, r.range.start.character, endLine, r.range.end.character);
+                const { start, end } = r.range;
+                const range = new vscode.Range(start.line, start.character, end.line, end.character);
                 const messagePrefix = `[heredoc:${key}] `;
                 const d = new vscode.Diagnostic(range, messagePrefix + r.message, mapSeverity(r.severity));
                 diags.push(d);
@@ -83,25 +83,46 @@ async function validateDoc(doc, collection, force = false) {
             diags.push(new vscode.Diagnostic(range, `[heredoc:${key}] ${err.message || err}`, vscode.DiagnosticSeverity.Error));
         }
     }
+    // Edited or closed while validating: these results are stale.
+    if (doc.version !== version || doc.isClosed) return;
     collection.set(doc.uri, diags);
-    docVersionCache.set(doc.uri.toString(), doc.version);
+    docVersionCache.set(doc.uri.toString(), version);
 }
 
 function activate(context) {
     const collection = vscode.languages.createDiagnosticCollection('heredoc');
     context.subscriptions.push(collection);
     const debounceMs = 250;
-    let timer;
-    const schedule = (doc) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => validateDoc(doc, collection), debounceMs);
+    // One timer per document, so activity in one never cancels another's validation.
+    const timers = new Map(); // uri -> timer
+    const cancel = (key) => {
+        clearTimeout(timers.get(key));
+        timers.delete(key);
     };
-    if (vscode.window.activeTextEditor) schedule(vscode.window.activeTextEditor.document);
+    const schedule = (doc) => {
+        if (doc.languageId !== 'shellscript') return;
+        const key = doc.uri.toString();
+        cancel(key);
+        timers.set(key, setTimeout(() => {
+            timers.delete(key);
+            validateDoc(doc, collection);
+        }, debounceMs));
+    };
+    // Also fires when a document's language changes away from shellscript.
+    const forget = (doc) => {
+        const key = doc.uri.toString();
+        cancel(key);
+        docVersionCache.delete(key); // versions restart when a file is reopened
+        collection.delete(doc.uri);
+    };
+    vscode.workspace.textDocuments.forEach(schedule);
     context.subscriptions.push(
         vscode.workspace.onDidOpenTextDocument(schedule),
         vscode.workspace.onDidChangeTextDocument(e => schedule(e.document)),
         vscode.workspace.onDidSaveTextDocument(schedule),
-        vscode.window.onDidChangeActiveTextEditor(ed => ed && schedule(ed.document))
+        vscode.workspace.onDidCloseTextDocument(forget),
+        vscode.window.onDidChangeActiveTextEditor(ed => ed && schedule(ed.document)),
+        { dispose: () => [...timers.keys()].forEach(cancel) }
     );
 
     // Command to force revalidation.
