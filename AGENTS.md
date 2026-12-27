@@ -30,7 +30,7 @@ Common Tasks:
 - Test: `pnpm test`
 - Smoke-test the bundle: `pnpm run smoke`
 - Package: `pnpm run package`
-- Publish: `pnpm run publish`
+- Release: bump `version` in `package.json` and add a matching `## [x.y.z]` section to `CHANGELOG.md` in a PR. Merging it publishes from `.github/workflows/release.yml`. Never create the version tag by hand. See `docs/RELEASING.md` for setup and troubleshooting.
 
 Notes:
 - Large heredocs are skipped based on `shellHeredoc.maxBytes`.
