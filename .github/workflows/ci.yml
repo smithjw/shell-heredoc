@@ -21,6 +21,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Grammar is up to date
         run: node scripts/build-grammar.mjs && git diff --exit-code syntaxes/
+      - name: Changelog covers this version
+        run: node scripts/release-notes.mjs
       - run: pnpm test
       - run: pnpm run build
       - run: pnpm run smoke
