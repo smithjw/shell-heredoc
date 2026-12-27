@@ -35,4 +35,5 @@ Common Tasks:
 Notes:
 - Large heredocs are skipped based on `shellHeredoc.maxBytes`.
 - Toggle validators via settings under `Shell Heredoc`.
-- `<<-` heredocs have leading tabs stripped before validation, mirroring bash.
+- `src/shell.js` is a small shell lexer used to find real heredoc operators (not ones in comments, strings or other heredocs) and the extent of `$...` expansions.
+- `src/body.js` turns a raw body into the text the shell would produce (tabs stripped for `<<-`, escapes and expansions processed when the delimiter is unquoted) and maps diagnostics back to the document. A new validator key needs an entry in its `FILLERS`.

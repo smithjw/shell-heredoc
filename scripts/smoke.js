@@ -22,10 +22,12 @@ const vscodeStub = {
     Diagnostic: class { constructor(range, message, severity) { this.range = range; this.message = message; this.severity = severity; } },
     DiagnosticSeverity: { Error: 0, Warning: 1, Information: 2, Hint: 3 },
     workspace: {
+        textDocuments: [],
         getConfiguration: () => ({ get: () => undefined }), // defaults: all validators on
         onDidOpenTextDocument: () => disposable,
         onDidChangeTextDocument: () => disposable,
-        onDidSaveTextDocument: () => disposable
+        onDidSaveTextDocument: () => disposable,
+        onDidCloseTextDocument: () => disposable
     },
     window: { activeTextEditor: undefined, onDidChangeActiveTextEditor: () => disposable },
     commands: { registerCommand: () => disposable }
