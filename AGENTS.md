@@ -30,7 +30,13 @@ Common Tasks:
 - Test: `pnpm test`
 - Smoke-test the bundle: `pnpm run smoke`
 - Package: `pnpm run package`
-- Publish: `pnpm run publish`
+- Release: see below. `pnpm run publish` is a manual fallback that needs a Marketplace token.
+
+Releasing:
+1. In a PR, bump `version` in `package.json` and add a matching `## [x.y.z]` section to `CHANGELOG.md` (CI fails without it).
+2. Merge it. `.github/workflows/release.yml` tests, packages, publishes to the Marketplace, then creates the `vx.y.z` tag and GitHub release. Don't create the tag by hand: an existing tag means "already released".
+- Publishing uses Marketplace Trusted Publishing (OIDC), so there is no token. The policy is tied to the filename `release.yml` and the `marketplace` environment.
+- If a run fails partway, use "Re-run failed jobs"; an already published version is skipped.
 
 Notes:
 - Large heredocs are skipped based on `shellHeredoc.maxBytes`.
