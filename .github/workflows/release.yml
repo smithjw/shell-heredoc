@@ -5,8 +5,8 @@ name: Release
 # change the version stop after the first job.
 #
 # There is no stored token. The Marketplace trusts this repository, this filename
-# and the `marketplace` environment, so renaming either means updating the policy
-# at https://marketplace.visualstudio.com/manage.
+# and the `marketplace` environment, so renaming either means updating the policy.
+# Setup and troubleshooting: docs/RELEASING.md
 on:
   push:
     branches: [main]
