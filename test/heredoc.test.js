@@ -1,6 +1,5 @@
 const assert = require('assert');
-const { findBlocks, getBlockText } = require('../src/heredoc');
-
+const { findBlocks, getBlockText, TAG_TO_HANDLER } = require('../src/heredoc');
 const { fakeDoc } = require('./helpers');
 
 const tagsIn = (...lines) => findBlocks(fakeDoc(lines.join('\n'))).map(b => b.tag);
@@ -86,6 +85,15 @@ describe('heredoc.findBlocks', () => {
         assert.deepStrictEqual(tagsIn('x="$(cat <<JSON', '{}', 'JSON', ')"', 'y=`cat <<PY', '1', 'PY', '`', ...BROKEN_JSON), ['JSON', 'PY', 'JSON']);
         assert.deepStrictEqual(tagsIn('x="$(case "$1" in', '  a) cat <<YAML', "it's: 1", 'YAML', '  ;;', 'esac)"', ...BROKEN_JSON), ['YAML', 'JSON']);
         assert.deepStrictEqual(tagsIn('((cat <<A; true) | cat)', 'A', ...BROKEN_JSON), ['JSON']);
+    });
+
+    it('finds NODE blocks and validates them as JavaScript', () => {
+        const doc = fakeDoc(["node <<'NODE'", 'const x = 1;', 'NODE'].join('\n'));
+        const [block] = findBlocks(doc);
+        assert.strictEqual(block.tag, 'NODE');
+        assert.strictEqual(getBlockText(doc, block), 'const x = 1;');
+        assert.strictEqual(TAG_TO_HANDLER[block.tag], 'javascript');
+        assert.deepStrictEqual(tagsIn('cat <<NODE_ENV', 'text', 'NODE_ENV'), []);
     });
 
     it('handles several heredocs on one line', () => {
