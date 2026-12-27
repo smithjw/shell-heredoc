@@ -1,5 +1,5 @@
 const assert = require('assert');
-const { findBlocks, getBlockText } = require('../src/heredoc');
+const { findBlocks, getBlockText, TAG_TO_HANDLER } = require('../src/heredoc');
 
 // Minimal stand-in for a vscode TextDocument: just what heredoc.js touches.
 function fakeDoc(text) {
@@ -16,6 +16,14 @@ describe('heredoc.findBlocks', () => {
         assert.strictEqual(blocks[0].startLine, 1); // body starts after opener
         assert.strictEqual(blocks[0].endLine, 2);   // exclusive: closer is line 2
         assert.strictEqual(blocks[0].stripTabs, false);
+    });
+
+    it('treats NODE as a JavaScript heredoc', () => {
+        const doc = fakeDoc(["node <<'NODE'", 'console.log(1);', 'NODE'].join('\n'));
+        const [block] = findBlocks(doc);
+        assert.strictEqual(block.tag, 'NODE');
+        assert.strictEqual(getBlockText(doc, block), 'console.log(1);');
+        assert.strictEqual(TAG_TO_HANDLER[block.tag], 'javascript');
     });
 
     it('marks <<- blocks for tab stripping', () => {

@@ -4,6 +4,12 @@ All notable changes to the "shell-heredoc" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [Unreleased]
+
+### Added
+
+- `NODE` is accepted as a JavaScript heredoc tag, with highlighting and validation. Thanks [@AdrieanKhisbe](https://github.com/AdrieanKhisbe) for [#12](https://github.com/smithjw/shell-heredoc/pull/12)!
+
 ## [0.3.1]
 
 ### Added
