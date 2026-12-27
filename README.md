@@ -19,7 +19,7 @@ This extension automatically detects and highlights code within heredoc blocks u
 | `yaml`        | `YAML`, `YML`          | yes       |
 | `xml`         | `XML`, `PLIST`         | yes       |
 | `python`      | `PYTHON`, `PY`         | yes       |
-| `javascript`  | `JS`, `JAVASCRIPT`     | yes       |
+| `javascript`  | `JS`, `JAVASCRIPT`, `NODE` | yes   |
 | `shell`       | `SHELL`, `BASH`, `ZSH` | no        |
 | `sql`         | `SQL`                  | no        |
 | `html`        | `HTML`                 | no        |
