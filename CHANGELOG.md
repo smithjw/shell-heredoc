@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Added
+
+- `NODE` is accepted as a tag for JavaScript heredocs, with highlighting and validation. Thanks [@AdrieanKhisbe](https://github.com/AdrieanKhisbe) for [#12](https://github.com/smithjw/shell-heredoc/pull/12)!
+
 ### Changed
 
 - Unquoted heredocs are validated as the shell would expand them: `{"n": $COUNT}` is accepted, and `\\`, `\$` and `` \` `` are unescaped first. Quoted heredocs (`<<'JSON'`) are still validated exactly as written.
