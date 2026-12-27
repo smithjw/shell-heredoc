@@ -14,7 +14,7 @@ const defs = [
     { tags: ['SQL'], scope: 'source.sql' },
     { tags: ['HTML'], scope: 'text.html.basic' },
     { tags: ['XML', 'PLIST'], scope: 'text.xml' },
-    { tags: ['JS', 'JAVASCRIPT'], scope: 'source.js' },
+    { tags: ['JS', 'JAVASCRIPT', 'NODE'], scope: 'source.js' },
     { tags: ['TS', 'TYPESCRIPT'], scope: 'source.ts' },
     { tags: ['MARKDOWN', 'MD'], scope: 'text.html.markdown' },
     { tags: ['PYTHON', 'PY'], scope: 'source.python' },

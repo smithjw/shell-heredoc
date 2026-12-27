@@ -9,7 +9,8 @@ const TAG_TO_HANDLER = {
     PYTHON: 'python',
     PY: 'python',
     JS: 'javascript',
-    JAVASCRIPT: 'javascript'
+    JAVASCRIPT: 'javascript',
+    NODE: 'javascript'
 };
 
 function escapeRe(s) {
