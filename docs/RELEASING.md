@@ -65,7 +65,7 @@ If the page won't take the file, create a [token](https://open-vsx.org/user-sett
 
 ### 4. Trust the workflow
 
-1. In [**Settings → Environments**](https://github.com/smithjw/shell-heredoc/settings/environments), create `open-vsx` with the same `main` branch rule as `marketplace`. Don't add any secrets.
+1. In [**Settings → Environments**](https://github.com/smithjw/shell-heredoc/settings/environments), create `open-vsx` with the same `main` branch rule as `marketplace`. Don't add any secrets. To approve each Open VSX publish yourself, also add yourself under **Required reviewers**.
 2. Once you own the namespace, open [**Trusted Publishers**](https://open-vsx.org/user-settings/trusted-publishers) on Open VSX, pick `smithjw` and register:
 
    | Field                     | Value           |

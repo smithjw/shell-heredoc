@@ -13,6 +13,8 @@ pnpm-workspace.yaml
 mise.toml
 AGENTS.md
 docs/**
+images/icon.svg
+images/screenshot.png
 tmp/**
 *.vsix
 .github/**

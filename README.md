@@ -1,6 +1,8 @@
-# shell-heredoc README
+# shell-heredoc
 
-`shell-heredoc` is a VS Code extension that provides syntax highlighting and validation within bash/shell heredocs based on the delimiter tag.
+Syntax highlighting and validation for code inside bash/shell heredocs, chosen by the delimiter tag. Works in VS Code and compatible editors.
+
+![A shell script with highlighted JSON, Python, YAML and SQL heredocs, and a trailing comma in the JSON underlined as an error](images/screenshot.png)
 
 ``` shell
 #!/bin/bash
@@ -29,8 +31,8 @@ This extension automatically detects and highlights code within heredoc blocks u
 
 ## Installation
 
-1. Open VS Code
-2. Go to Extensions view (`Cmd+Shift+X`)
+1. Open your editor
+2. Go to Extensions view (`Cmd+Shift+X` or `Ctrl+Shift+X`)
 3. Search for "shell-heredoc"
 4. Click Install
 
@@ -60,7 +62,7 @@ PYTHON
 
 ## Requirements
 
-- VS Code 1.80.0 or higher
+- VS Code 1.80.0 or higher, or an editor based on it
 - No additional dependencies required
 
 ## Extension Settings
@@ -81,7 +83,7 @@ PYTHON
 
 ## Release Notes
 
-See the commit history for full details.
+See the [changelog](CHANGELOG.md) for full details.
 
 - Syntax highlighting for 11 languages, automatically detected from the heredoc delimiter
 - In-process validation for JSON, YAML, XML, Python, and JavaScript — no system interpreters required
