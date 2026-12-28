@@ -20,7 +20,7 @@ Adding a new language validator:
 2. Add the heredoc tag(s) → validator key in `TAG_TO_HANDLER` (`src/heredoc.js`).
 3. Add the key → validate function in `HANDLERS` (`src/extension.js`).
 4. Add a `shellHeredoc.validate.<key>` boolean setting (default true) in `package.json`.
-5. Add the highlighting scope mapping in `scripts/build-grammar.mjs` if the tag isn't already highlighted.
+5. Add the highlighting scope mapping in `scripts/build-grammar.mjs` if the tag isn't already highlighted. Add each new tag to `CASES` in `test/grammar.test.js`.
 6. Add tests under `test/` and a broken block to `scripts/smoke.js`.
 
 Error-handling convention: let a validator throw only for unexpected/internal failures (e.g. a bundled parser API breaking) — `extension.js` turns a throw into a visible diagnostic so the breakage isn't silent. Catch and translate the parser's *normal* syntax errors into the diagnostic shape above.
