@@ -1,0 +1,157 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { Registry, INITIAL, parseRawGrammar } = require('vscode-textmate');
+const oniguruma = require('vscode-oniguruma');
+const { contributes } = require('../package.json');
+const { TAG_TO_HANDLER } = require('../src/heredoc');
+
+// Loads the shell grammar with this extension's injection, using VS Code's own
+// tokenizer. The shell and embedded-language grammars come from tm-grammars; the
+// injection and AppleScript come from what package.json contributes.
+async function loadShellGrammar() {
+    const { grammars } = await import('tm-grammars'); // ESM only
+    const files = new Map(grammars.map(g => [g.scopeName, require.resolve(`tm-grammars/grammars/${g.name}.json`)]));
+    for (const g of contributes.grammars) files.set(g.scopeName, path.join(__dirname, '..', g.path));
+
+    await oniguruma.loadWASM(fs.readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm')));
+    const registry = new Registry({
+        onigLib: Promise.resolve({
+            createOnigScanner: (patterns) => new oniguruma.OnigScanner(patterns),
+            createOnigString: (s) => new oniguruma.OnigString(s)
+        }),
+        loadGrammar: async (scopeName) => {
+            const file = files.get(scopeName);
+            return file ? parseRawGrammar(fs.readFileSync(file, 'utf8'), file) : null;
+        },
+        getInjections: (scopeName) =>
+            contributes.grammars.filter(g => g.injectTo?.includes(scopeName)).map(g => g.scopeName)
+    });
+    return registry.loadGrammar('source.shell');
+}
+
+// tag -> [embedded scope, sample line, text of one token, scope only that language's grammar gives it]
+const JSON_CASE = ['source.json', '{"a": 1}', '1', 'constant.numeric.json'];
+const YAML_CASE = ['source.yaml', 'a: 1', 'a', 'entity.name.tag.yaml'];
+const XML_CASE = ['text.xml', '<a/>', 'a', 'entity.name.tag.localname.xml'];
+const PYTHON_CASE = ['source.python', 'def f(): pass', 'def', 'storage.type.function.python'];
+const JS_CASE = ['source.js', 'const x = 1;', 'const', 'storage.type.js'];
+const TS_CASE = ['source.ts', 'let x: number;', 'number', 'support.type.primitive.ts'];
+const SHELL_CASE = ['source.shell', 'echo $A', 'echo', 'support.function.builtin.shell'];
+const MARKDOWN_CASE = ['text.html.markdown', '# Title', 'Title', 'entity.name.section.markdown'];
+const APPLESCRIPT_CASE = ['source.applescript.shell-heredoc', 'display dialog "hi"', 'hi', 'string.quoted.double.applescript'];
+const CASES = {
+    JSON: JSON_CASE,
+    YAML: YAML_CASE, YML: YAML_CASE,
+    XML: XML_CASE, PLIST: XML_CASE,
+    PYTHON: PYTHON_CASE, PY: PYTHON_CASE,
+    JS: JS_CASE, JAVASCRIPT: JS_CASE, NODE: JS_CASE,
+    TS: TS_CASE, TYPESCRIPT: TS_CASE,
+    SHELL: SHELL_CASE, BASH: SHELL_CASE, ZSH: SHELL_CASE,
+    SQL: ['source.sql', 'SELECT 1', 'SELECT', 'keyword.other.DML.sql'],
+    HTML: ['text.html.basic', '<p>hi</p>', 'p', 'entity.name.tag.html'],
+    MARKDOWN: MARKDOWN_CASE, MD: MARKDOWN_CASE,
+    APPLESCRIPT: APPLESCRIPT_CASE, OSA: APPLESCRIPT_CASE
+};
+
+describe('highlighting grammar', () => {
+    let grammar;
+    before(async () => { grammar = await loadShellGrammar(); });
+
+    // One array per line of { text, scopes }, without the root source.shell scope.
+    const tokenize = (...lines) => {
+        let state = INITIAL;
+        return lines.map(line => {
+            const { tokens, ruleStack } = grammar.tokenizeLine(line, state);
+            state = ruleStack;
+            return tokens.map(t => ({ text: line.slice(t.startIndex, t.endIndex), scopes: t.scopes.slice(1) }));
+        });
+    };
+    const hasScope = (tokens, scope) => tokens.some(t => t.scopes.includes(scope));
+    const assertToken = (tokens, text, scope) => assert.ok(
+        tokens.some(t => t.text === text && t.scopes.includes(scope)),
+        `no ${JSON.stringify(text)} token with scope ${scope} in ${JSON.stringify(tokens, null, 1)}`
+    );
+    const assertJsonBody = (tokens) => assertToken(tokens, '1', 'constant.numeric.json');
+
+    for (const [tag, [scope, sample, text, tokenScope]] of Object.entries(CASES)) {
+        it(`highlights ${tag} as ${scope}, up to the closing delimiter`, () => {
+            const [open, body, close, after] = tokenize(`cat <<${tag}`, sample, tag, 'echo done');
+            assertToken(open, tag, 'entity.name.tag.heredoc.shell');
+            assert.ok(body.every(t => t.scopes.includes(scope)));
+            assertToken(body, text, tokenScope);
+            assert.ok(!hasScope(close, scope));
+            assert.ok(!hasScope(after, scope));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        });
+    }
+
+    it('covers every tag in the grammar, and every validated tag', () => {
+        const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
+        const tags = patterns.flatMap(p => p.end.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
+        assert.deepStrictEqual(tags.sort(), Object.keys(CASES).sort());
+        assert.deepStrictEqual(Object.keys(TAG_TO_HANDLER).filter(tag => !tags.includes(tag)), []);
+    });
+
+    for (const opener of [
+        "cat <<'JSON'",
+        'cat <<"JSON"',
+        'cat << JSON',
+        'cat <<JSON # note',
+        'cat <<JSON > out.json',
+        'cat <<JSON >> "$OUT"',
+        "cat <<JSON 2> 'a b'",
+        'cat <<JSON | jq .',
+        'value=$(cat <<JSON'
+    ]) {
+        it(`highlights the body after: ${opener}`, () => {
+            const [, body, close] = tokenize(opener, '{"a": 1}', 'JSON');
+            assertJsonBody(body);
+            assert.ok(!hasScope(close, 'source.json'));
+        });
+    }
+
+    it('scopes the quotes, redirect, target and comment on the opening line', () => {
+        const [open] = tokenize('cat <<-\'JSON\' > "$OUT" # note');
+        assertToken(open, '<<-', 'keyword.operator.heredoc.shell');
+        assertToken(open, "'", 'punctuation.definition.string.begin.shell');
+        assertToken(open, "'", 'punctuation.definition.string.end.shell');
+        assertToken(open, '>', 'keyword.operator.redirect.shell');
+        assertToken(open, '$OUT', 'variable.other.readwrite.shell');
+        assertToken(open, '# note', 'comment.line.number-sign.shell');
+    });
+
+    it('scopes the pipe and its command on the opening line', () => {
+        const [open] = tokenize('cat <<JSON | jq .');
+        assertToken(open, '|', 'keyword.operator.pipe.shell');
+        assertToken(open, 'jq .', 'meta.pipeline.command.shell');
+    });
+
+    it('ends <<- blocks at a tab-indented delimiter', () => {
+        const [, body, close, after] = tokenize('cat <<-JSON', '\t{"a": 1}', '\tJSON', 'echo done');
+        assertJsonBody(body);
+        assert.ok(!hasScope(close, 'source.json'));
+        assertToken(after, 'echo', 'support.function.builtin.shell');
+    });
+
+    it('does not end a block at a body line that merely mentions the tag', () => {
+        const [, first, second] = tokenize('cat <<YAML', 'a: YAML', 'b: 1', 'YAML');
+        assert.ok(hasScope(first, 'source.yaml'));
+        assertToken(second, 'b', 'entity.name.tag.yaml');
+    });
+
+    it('highlights consecutive heredocs separately', () => {
+        const lines = tokenize('cat <<JSON', '{"a": 1}', 'JSON', 'cat <<YAML', 'a: 1', 'YAML');
+        assertJsonBody(lines[1]);
+        assertToken(lines[4], 'a', 'entity.name.tag.yaml');
+        assert.ok(!hasScope(lines[4], 'source.json'));
+    });
+
+    for (const tag of ['TXT', 'JSONX', 'JSON_DATA', 'json']) {
+        it(`leaves <<${tag} to the shell grammar`, () => {
+            const [, body, , after] = tokenize(`cat <<${tag}`, '{"a": 1}', tag, 'echo done');
+            assert.ok(!hasScope(body, 'source.json'));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        });
+    }
+});

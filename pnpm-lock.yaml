@@ -35,12 +35,21 @@ importers:
       mocha:
         specifier: ^12.0.3
         version: 12.0.3
+      tm-grammars:
+        specifier: ^1.34.4
+        version: 1.34.4
       vscode-json-languageservice:
         specifier: ^5.7.2
         version: 5.7.2
       vscode-languageserver-textdocument:
         specifier: ^1.0.16
         version: 1.0.16
+      vscode-oniguruma:
+        specifier: ^2.0.1
+        version: 2.0.1
+      vscode-textmate:
+        specifier: ^9.4.1
+        version: 9.4.1
 
 packages:
 
@@ -1038,6 +1047,9 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
+  tm-grammars@1.34.4:
+    resolution: {integrity: sha512-tAf59cV2vWMgOyHQxev5sio2SsqUFLnEgdNLtqrhh5aoTvi4d6TcCiFDuk++pjhjL6YT9qyZad5bBdcgTroHqg==}
+
   tmp@0.2.5:
     resolution: {integrity: sha512-voyz6MApa1rQGUxT3E+BK7/ROe8itEx7vD8/HEvt4xwXucvQ5G5oeEiHkmHZJuBO21RpOf+YYm9MOivj709jow==}
     engines: {node: '>=14.14'}
@@ -1098,6 +1110,12 @@ packages:
   vscode-languageserver@10.0.0-next.16:
     resolution: {integrity: sha512-RbsYDOhddv1NtBCAR7+oVxxCmOpQUHhrtgUE0xz6J+BJGSCkfOqBCyLUIwSjKk2rK9llxUj/pR5aL8QCsXrxow==}
     hasBin: true
+
+  vscode-oniguruma@2.0.1:
+    resolution: {integrity: sha512-poJU8iHIWnC3vgphJnrLZyI3YdqRlR27xzqDmpPXYzA93R4Gk8z7T6oqDzDoHjoikA2aS82crdXFkjELCdJsjQ==}
+
+  vscode-textmate@9.4.1:
+    resolution: {integrity: sha512-E783VjU3LhOf9CPCZno+lL/zLtLJzFCBaCXobHiOW1Z6PdWeW0RQy3StXtuEUWyklSbXj2e623EOe7utDmQGOg==}
 
   vscode-uri@3.1.0:
     resolution: {integrity: sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==}
@@ -2122,6 +2140,8 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
+  tm-grammars@1.34.4: {}
+
   tmp@0.2.5: {}
 
   to-regex-range@5.0.1:
@@ -2180,6 +2200,10 @@ snapshots:
   vscode-languageserver@10.0.0-next.16:
     dependencies:
       vscode-languageserver-protocol: 3.17.6-next.16
+
+  vscode-oniguruma@2.0.1: {}
+
+  vscode-textmate@9.4.1: {}
 
   vscode-uri@3.1.0: {}
 
