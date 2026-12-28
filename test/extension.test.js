@@ -9,7 +9,7 @@ const event = () => {
     return subscribe;
 };
 
-function loadExtension(textDocuments = []) {
+function loadExtension(textDocuments = [], settings = {}) {
     const published = new Map(); // uri -> diagnostics
     const vscode = {
         languages: {
@@ -24,11 +24,12 @@ function loadExtension(textDocuments = []) {
         DiagnosticSeverity: { Error: 0, Warning: 1, Information: 2, Hint: 3 },
         workspace: {
             textDocuments,
-            getConfiguration: () => ({ get: () => undefined }),
+            getConfiguration: () => ({ get: (key) => settings[key] }),
             onDidOpenTextDocument: event(),
             onDidChangeTextDocument: event(),
             onDidSaveTextDocument: event(),
-            onDidCloseTextDocument: event()
+            onDidCloseTextDocument: event(),
+            onDidChangeConfiguration: event()
         },
         window: { onDidChangeActiveTextEditor: event() },
         commands: { registerCommand: () => ({ dispose() { } }) }
@@ -39,16 +40,19 @@ function loadExtension(textDocuments = []) {
     Module._load = function (request, ...rest) {
         return request === 'vscode' ? vscode : load.call(this, request, ...rest);
     };
+    let extension;
     try {
-        require(file).activate({ subscriptions: [] });
+        extension = require(file);
+        extension.activate({ subscriptions: [] });
     } finally {
         Module._load = load;
     }
-    return { vscode, published };
+    return { vscode, published, validateDoc: extension.validateDoc };
 }
 
 const script = (name, body = '{"a": }', props) =>
     fakeDoc(['cat <<JSON', body, 'JSON'].join('\n'), { uri: { toString: () => `file:///${name}` }, ...props });
+const changed = (section) => ({ affectsConfiguration: (s) => s === section });
 const settle = () => new Promise(resolve => setTimeout(resolve, 350));
 
 describe('extension', () => {
@@ -76,6 +80,50 @@ describe('extension', () => {
         vscode.workspace.onDidOpenTextDocument.fire(script('a.sh', '{"a": 1}')); // same version, new text
         await settle();
         assert.deepStrictEqual(published.get('file:///a.sh'), []);
+    });
+
+    it('revalidates every open script when a validator is switched off and on', async () => {
+        const settings = {};
+        const { vscode, published } = loadExtension([script('a.sh'), script('b.sh')], settings);
+        const counts = () => [...published.values()].map(d => d.length);
+        await settle();
+        assert.deepStrictEqual(counts(), [1, 1]);
+        for (const [enabled, expected] of [[false, [0, 0]], [true, [1, 1]]]) {
+            settings['shellHeredoc.validate.json'] = enabled;
+            vscode.workspace.onDidChangeConfiguration.fire(changed('shellHeredoc'));
+            await settle();
+            assert.deepStrictEqual(counts(), expected);
+        }
+    });
+
+    it('applies a new size limit to open scripts', async () => {
+        const settings = {};
+        const { vscode, published } = loadExtension([script('a.sh')], settings);
+        await settle();
+        settings['shellHeredoc.maxBytes'] = 1;
+        vscode.workspace.onDidChangeConfiguration.fire(changed('shellHeredoc'));
+        await settle();
+        assert.match(published.get('file:///a.sh')[0].message, /exceeds size limit/);
+    });
+
+    it('ignores changes to other settings', async () => {
+        const { vscode, published } = loadExtension([script('a.sh')]);
+        await settle();
+        const before = published.get('file:///a.sh');
+        vscode.workspace.onDidChangeConfiguration.fire(changed('editor'));
+        await settle();
+        assert.strictEqual(published.get('file:///a.sh'), before);
+    });
+
+    it('drops results from a validation that was running when the settings changed', async () => {
+        const settings = {};
+        const { vscode, validateDoc } = loadExtension([], settings);
+        const results = [];
+        const running = validateDoc(script('a.sh'), { set: (_uri, diags) => results.push(diags) });
+        settings['shellHeredoc.validate.json'] = false;
+        vscode.workspace.onDidChangeConfiguration.fire(changed('shellHeredoc'));
+        await running;
+        assert.deepStrictEqual(results, []);
     });
 
     it('accepts shell expansions with the full JSON service', async () => {
