@@ -88,7 +88,7 @@ describe('highlighting grammar', () => {
 
     it('covers every tag in the grammar, and every validated tag', () => {
         const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
-        const tags = patterns.flatMap(p => p.end.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
+        const tags = patterns.flatMap(p => p.while.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
         assert.deepStrictEqual(tags.sort(), Object.keys(CASES).sort());
         assert.deepStrictEqual(Object.keys(TAG_TO_HANDLER).filter(tag => !tags.includes(tag)), []);
     });
@@ -102,7 +102,9 @@ describe('highlighting grammar', () => {
         'cat <<JSON >> "$OUT"',
         "cat <<JSON 2> 'a b'",
         'cat <<JSON | jq .',
-        'value=$(cat <<JSON'
+        'value=$(cat <<JSON',
+        'value="$(cat <<JSON',
+        'value="`cat <<JSON'
     ]) {
         it(`highlights the body after: ${opener}`, () => {
             const [, body, close] = tokenize(opener, '{"a": 1}', 'JSON');
@@ -146,6 +148,71 @@ describe('highlighting grammar', () => {
         assertToken(lines[4], 'a', 'entity.name.tag.yaml');
         assert.ok(!hasScope(lines[4], 'source.json'));
     });
+
+    for (const [tag, unclosed] of [
+        ['JSON', '{"a": ['],
+        ['YAML', 'a: "b'],
+        ['XML', '<a><!-- b'],
+        ['PYTHON', 'x = """'],
+        ['JS', 'const s = `'],
+        ['TS', '/* a'],
+        ['BASH', 'echo "a'],
+        ['SQL', "SELECT 'a"],
+        ['HTML', '<script>'],
+        ['MD', '```js'],
+        ['OSA', 'tell application "Finder"']
+    ]) {
+        it(`stops at the closing delimiter when ${tag} code is left open: ${unclosed}`, () => {
+            const [, body, more, close, after] = tokenize(`cat <<${tag}`, unclosed, 'x', tag, 'echo done');
+            const [scope] = CASES[tag];
+            assert.ok(hasScope(body, scope));
+            assert.ok(hasScope(more, scope));
+            assert.ok(!hasScope(close, scope));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+            assert.ok(!hasScope(after, scope));
+        });
+    }
+
+    for (const [opener, operator] of [
+        ['cat <<JSON && echo ok', '&&'],
+        ['cat <<JSON&&echo ok', '&&'],
+        ["cat <<-'JSON' || echo failed", '||'],
+        ['cat <<JSON; echo ok # note', ';'],
+        ['cat <<JSON & echo ok', '&'],
+        ['cat <<JSON > out.json && echo ok', '&&'],
+        ['cat <<JSON > "$OUT"; echo ok', ';']
+    ]) {
+        it(`highlights the body and the next command after: ${opener}`, () => {
+            const [open, body, close, after] = tokenize(opener, '{"a": 1}', 'JSON', 'echo done');
+            assertToken(open, operator, 'keyword.operator.list.shell');
+            assertToken(open, 'echo', 'support.function.builtin.shell');
+            assertJsonBody(body);
+            assert.ok(!hasScope(close, 'source.json'));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        });
+    }
+
+    it('highlights the body after a redirect followed by a pipe', () => {
+        const [open, body] = tokenize('cat <<JSON 2> err.log | jq .', '{"a": 1}', 'JSON');
+        assertToken(open, '>', 'keyword.operator.redirect.shell');
+        assertToken(open, 'jq .', 'meta.pipeline.command.shell');
+        assertJsonBody(body);
+    });
+
+    for (const line of [
+        '# cat <<JSON',
+        'echo hi # cat <<JSON && echo',
+        'cat <<< JSON',
+        'cat <<<JSON && echo ok',
+        'echo "a <<JSON"',
+        "echo 'a <<JSON; b'"
+    ]) {
+        it(`does not start a block at: ${line}`, () => {
+            const [, after] = tokenize(line, 'echo done');
+            assert.ok(!hasScope(after, 'source.json'));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        });
+    }
 
     for (const tag of ['TXT', 'JSONX', 'JSON_DATA', 'json']) {
         it(`leaves <<${tag} to the shell grammar`, () => {

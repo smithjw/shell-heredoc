@@ -39,7 +39,9 @@ const beginCaptures = {
     "14": { "name": "string.unquoted.filename.shell" },          // unquoted filename/word
     "15": { "name": "keyword.operator.pipe.shell" },             // | or |&
     "16": { "name": "meta.pipeline.command.shell" },             // rest of pipeline command
-    "17": { "name": "comment.line.number-sign.shell" }           // trailing # comment
+    "17": { "name": "keyword.operator.list.shell" },             // &&, ||, ; or &
+    "18": { "patterns": [{ "include": "source.shell" }] },       // the commands after it
+    "19": { "name": "comment.line.number-sign.shell" }           // trailing # comment
 };
 
 function ruleFor(tags, injectedScope) {
@@ -52,19 +54,26 @@ function ruleFor(tags, injectedScope) {
     // (3) tag
     // (4) optional quote after tag
     // (?!\w) prevents matching JSONx
-    // Optional:
-    //   - redirection: (5) fd? (6) operator (7..14) target with quoted/unquoted/variable
-    //   - OR pipeline: (15) pipe operator (16) rest of pipeline cmd
-    // Optional trailing comment: (17)
+    // Optional redirection: (5) fd? (6) operator (7..14) target with quoted/unquoted/variable
+    // Then optionally one of:
+    //   - pipeline: (15) pipe operator (16) rest of pipeline cmd
+    //   - command list: (17) operator (18) the rest of the line, highlighted as shell
+    // Optional trailing comment: (19)
     // Anchor to end of line to avoid spilling onto next lines.
-    const begin = String.raw`(<<-?)\s*(['"]?)(${tagAlt})(['"]?)(?!\w)(?:\s*(?:(?:(\d+)?\s*(>>?|<<?|>&|&>|>\||<>&?)\s*(?:(\")(?:(?:[^"\\$]|\\.|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*))*)(\")|(')([^']*)(')|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*)|([^\t #]+)))|(\|&?)\s*([^#\n]*?)))?\s*(#.*)?$`;
+    const heredoc = String.raw`(<<-?)\s*(['"]?)(${tagAlt})(['"]?)(?!\w)`;
+    const redirect = String.raw`(\d+)?\s*(>>?|<<?|>&|&>|>\||<>&?)\s*(?:(\")(?:(?:[^"\\$]|\\.|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*))*)(\")|(')([^']*)(')|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*)|([^\t #]+))`;
+    const pipeline = String.raw`(\|(?!\|)&?)\s*([^#\n]*?)`;
+    const list = String.raw`(&&|\|\||;|&(?!>))(.*)`;
+    const begin = String.raw`${heredoc}(?:\s*${redirect})?(?:\s*(?:${pipeline}|${list}))?\s*(#.*)?$`;
 
-    // End: zero-width lookahead for exact tag on its own line
-    const end = String.raw`(?=^\s*(?:${tagAlt})\s*$)`;
+    // While: every line up to one holding just the tag. Unlike an `end` pattern, this
+    // is checked before the embedded grammar sees the line, so code that leaves a
+    // string or bracket open can't run past the closing delimiter.
+    const whilePattern = String.raw`^(?!\s*(?:${tagAlt})\s*$)`;
 
     return {
         begin,
-        end,
+        while: whilePattern,
         contentName: injectedScope,
         patterns: [{ include: injectedScope }],
         beginCaptures
@@ -73,7 +82,8 @@ function ruleFor(tags, injectedScope) {
 
 const grammar = {
     scopeName: 'shell.heredoc.injections',
-    injectionSelector: 'L:source.shell',
+    // Not in quoted strings, unless inside a command substitution: "$(cat <<JSON
+    injectionSelector: 'L:source.shell -string.quoted, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated',
     patterns: defs.map(def => ruleFor(def.tags, def.scope))
 };
 

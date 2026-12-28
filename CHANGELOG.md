@@ -23,6 +23,9 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - YAML local tags, such as CloudFormation's `!Ref` and `!Sub`, are no longer flagged.
 - Opening or editing several scripts in quick succession validates all of them, not just the last one. Scripts already open when the extension starts are validated too.
 - Errors in `<<-` heredocs are underlined in the right place when lines are indented with tabs.
+- Highlighting stops at the closing delimiter even when the embedded code leaves a string, bracket or comment open.
+- Heredocs followed by another command, such as `cat <<JSON && next`, are highlighted. So are ones with a redirect followed by a pipe.
+- `<<JSON` at the end of a quoted string, as in `echo "a <<JSON"`, no longer starts JSON highlighting.
 
 ## [0.3.1]
 
