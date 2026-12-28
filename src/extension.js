@@ -38,8 +38,12 @@ const HANDLERS = {
     javascript: javascriptValidator.validate
 };
 
-// Cache last diagnostics version per document to avoid redundant work.
-const docVersionCache = new Map(); // uri -> version
+// Cache what each document was last validated against, to avoid redundant work.
+const validatedCache = new Map(); // uri -> revision
+let settingsVersion = 0; // bumped whenever this extension's settings change
+
+// Identifies everything the diagnostics depend on: the text and the settings.
+const revisionOf = (doc) => `${doc.version}:${settingsVersion}`;
 
 function mapSeverity(s) {
     const VS = vscode.DiagnosticSeverity;
@@ -48,11 +52,8 @@ function mapSeverity(s) {
 
 async function validateDoc(doc, collection, force = false) {
     if (!doc || doc.languageId !== 'shellscript') return;
-    if (!force) {
-        const lastVersion = docVersionCache.get(doc.uri.toString());
-        if (lastVersion === doc.version) return; // unchanged
-    }
-    const version = doc.version;
+    const revision = revisionOf(doc);
+    if (!force && validatedCache.get(doc.uri.toString()) === revision) return; // unchanged
     const diags = [];
     const cfg = vscode.workspace.getConfiguration();
     const limit = maxBytes(cfg);
@@ -83,10 +84,10 @@ async function validateDoc(doc, collection, force = false) {
             diags.push(new vscode.Diagnostic(range, `[heredoc:${key}] ${err.message || err}`, vscode.DiagnosticSeverity.Error));
         }
     }
-    // Edited or closed while validating: these results are stale.
-    if (doc.version !== version || doc.isClosed) return;
+    // Edited, closed or reconfigured while validating: these results are stale.
+    if (revisionOf(doc) !== revision || doc.isClosed) return;
     collection.set(doc.uri, diags);
-    docVersionCache.set(doc.uri.toString(), version);
+    validatedCache.set(doc.uri.toString(), revision);
 }
 
 function activate(context) {
@@ -112,7 +113,7 @@ function activate(context) {
     const forget = (doc) => {
         const key = doc.uri.toString();
         cancel(key);
-        docVersionCache.delete(key); // versions restart when a file is reopened
+        validatedCache.delete(key); // versions restart when a file is reopened
         collection.delete(doc.uri);
     };
     vscode.workspace.textDocuments.forEach(schedule);
@@ -121,6 +122,11 @@ function activate(context) {
         vscode.workspace.onDidChangeTextDocument(e => schedule(e.document)),
         vscode.workspace.onDidSaveTextDocument(schedule),
         vscode.workspace.onDidCloseTextDocument(forget),
+        vscode.workspace.onDidChangeConfiguration(e => {
+            if (!e.affectsConfiguration('shellHeredoc')) return;
+            settingsVersion++;
+            vscode.workspace.textDocuments.forEach(schedule);
+        }),
         vscode.window.onDidChangeActiveTextEditor(ed => ed && schedule(ed.document)),
         { dispose: () => [...timers.keys()].forEach(cancel) }
     );
@@ -129,7 +135,7 @@ function activate(context) {
     const revalidateCmd = vscode.commands.registerCommand('shellHeredoc.revalidateCurrent', () => {
         const ed = vscode.window.activeTextEditor;
         if (ed) {
-            docVersionCache.delete(ed.document.uri.toString());
+            validatedCache.delete(ed.document.uri.toString());
             validateDoc(ed.document, collection, true);
         }
     });
