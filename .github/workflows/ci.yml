@@ -24,3 +24,10 @@ jobs:
       - run: pnpm test
       - run: pnpm run build
       - run: pnpm run smoke
+      # What people install is the vsix. Unpacked away from node_modules, it only
+      # works if everything it needs really is inside.
+      - name: Packaged extension works on its own
+        run: |
+          pnpm exec vsce package --no-dependencies --out shell-heredoc.vsix
+          unzip -q shell-heredoc.vsix -d "$RUNNER_TEMP/vsix"
+          node scripts/smoke.js "$RUNNER_TEMP/vsix/extension/dist/extension.js"
