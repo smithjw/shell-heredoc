@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Post-build smoke test: loads the BUNDLED dist/extension.js (not src/) with a
-// stubbed vscode API, drives activate() with a document containing broken Python
-// and JavaScript heredocs, and asserts diagnostics come back. This is the canary
-// for esbuild failing to inline pyright/acorn — something the src-based unit
-// tests structurally cannot catch.
+// stubbed vscode API, validates a script with a broken heredoc in every language
+// and one with valid heredocs, and asserts that only the broken ones are flagged.
+// This is the canary for esbuild failing to inline a parser — something the
+// src-based unit tests structurally cannot catch.
+//
+// Usage: node scripts/smoke.js [path to extension.js], default dist/extension.js
 const assert = require('assert');
 const path = require('path');
 const Module = require('module');
@@ -39,29 +41,38 @@ Module._load = function (request) {
     return origLoad.apply(this, arguments);
 };
 
-const lines = [
-    'cat <<JSON',
-    '{"a": }',      // broken JSON (json-languageservice has conditional requires)
-    'JSON',
-    'cat <<PY',
-    'def f(:',      // broken Python
-    'PY',
-    'cat <<JS',
-    'const x = ;',  // broken JavaScript
-    'JS'
-].join('\n').split('\n');
-
-const doc = {
-    languageId: 'shellscript',
-    version: 1,
-    uri: { toString: () => 'file:///smoke.sh' },
-    lineCount: lines.length,
-    lineAt: (i) => ({ text: lines[i] })
+const fakeDoc = (name, blocks) => {
+    const lines = blocks.flat();
+    return {
+        languageId: 'shellscript',
+        version: 1,
+        uri: { toString: () => `file:///${name}.sh` },
+        lineCount: lines.length,
+        lineAt: (i) => ({ text: lines[i] })
+    };
 };
 
-const bundlePath = path.join(__dirname, '..', 'dist', 'extension.js');
+const broken = fakeDoc('broken', [
+    ['cat <<JSON', '{"a": }', 'JSON'], // json-languageservice has conditional requires
+    ['cat <<YAML', 'a: [1, 2', 'YAML'],
+    ['cat <<XML', '<a><b></a>', 'XML'],
+    ['cat <<PY', 'def f(:', 'PY'],
+    ['cat <<JS', 'const x = ;', 'JS']
+]);
+const LANGUAGES = ['json', 'yaml', 'xml', 'python', 'javascript'];
+
+// A parser that rejects everything would satisfy the checks on the broken script.
+const valid = fakeDoc('valid', [
+    ['cat <<JSON', '{"a": [1, null]}', 'JSON'],
+    ['cat <<YAML', 'a: !Ref B', 'b: [1, 2]', 'YAML'],
+    ['cat <<XML', '<a><b c="1"/></a>', 'XML'],
+    ['cat <<PY', 'def f(x: int = 1) -> int:', '    return x', 'PY'],
+    ['cat <<JS', 'const x = await f?.();', 'JS']
+]);
+
+const bundlePath = path.resolve(process.argv[2] ?? path.join(__dirname, '..', 'dist', 'extension.js'));
 if (!require('fs').existsSync(bundlePath)) {
-    console.error('smoke: dist/extension.js not found — run `pnpm run build` first');
+    console.error(`smoke: ${bundlePath} not found — run \`pnpm run build\` first`);
     process.exit(1);
 }
 // Non-English locale: pyright must still report in English (only en-us strings are bundled).
@@ -72,7 +83,7 @@ const ext = require(bundlePath);
 // Drive validateDoc directly so the check is deterministic (no debounce timer).
 const collection = vscodeStub.languages.createDiagnosticCollection();
 (async () => {
-    await ext.validateDoc(doc, collection, true);
+    await ext.validateDoc(broken, collection, true);
     const messages = captured.map(d => d.message);
 
     // A validator that fails to inline throws inside validate(); extension.js turns
@@ -81,10 +92,15 @@ const collection = vscodeStub.languages.createDiagnosticCollection();
     const loadFailure = messages.find(m => /Cannot find module|is not a function|is not defined/.test(m));
     assert.ok(!loadFailure, `bundle emitted a load-failure diagnostic (a parser is not inlined): ${loadFailure}`);
 
-    assert.ok(messages.some(m => m.includes('[heredoc:json]')), 'bundle produced no JSON diagnostic (json-languageservice not inlined?)');
-    assert.ok(messages.some(m => m.includes('[heredoc:python]')), 'bundle produced no Python diagnostic (pyright not inlined?)');
+    for (const language of LANGUAGES) {
+        assert.ok(messages.some(m => m.includes(`[heredoc:${language}]`)), `bundle produced no ${language} diagnostic (its parser is not inlined?)`);
+    }
     assert.ok(messages.includes('[heredoc:python] Expected expression'), 'Python diagnostics are not in English (pyright locale stripping in scripts/build.mjs broken?)');
-    assert.ok(messages.some(m => m.includes('[heredoc:javascript]')), 'bundle produced no JavaScript diagnostic (acorn not inlined?)');
-    console.log(`smoke: bundle OK — ${captured.length} diagnostics:`);
+
+    captured = undefined;
+    await ext.validateDoc(valid, collection, true);
+    assert.deepStrictEqual(captured?.map(d => d.message), [], 'bundle flagged valid heredocs');
+
+    console.log(`smoke: bundle OK — ${messages.length} diagnostics:`);
     for (const m of messages) console.log('  -', m);
 })().catch(err => { console.error('smoke FAILED:', err.message); process.exit(1); });
