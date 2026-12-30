@@ -1,0 +1,68 @@
+name: Dependabot auto-merge
+
+# Queues Dependabot's minor and patch updates to merge, by rebase, once the
+# checks that main requires have passed. Major updates wait for a person.
+#
+# pull_request_target runs the copy of this file on main, so a pull request can't
+# change what runs here. Never check out or run the pull request's code in this
+# workflow, because its token can write to the repository.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Queue the update to merge
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      # Also fails unless Dependabot wrote and signed the pull request's first commit
+      - name: Read what the update changes
+        id: update
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Leave major updates for a person
+        if: steps.update.outputs.update-type != 'version-update:semver-minor' && steps.update.outputs.update-type != 'version-update:semver-patch'
+        run: echo "::notice::Not a minor or patch update, so it waits for you to merge it."
+
+      - name: Merge once the required checks pass
+        if: steps.update.outputs.update-type == 'version-update:semver-minor' || steps.update.outputs.update-type == 'version-update:semver-patch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          # With no required check, GitHub would merge at once, tested or not
+          required=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/$BASE_REF" \
+            --jq '[.[] | select(.type == "required_status_checks")] | length')
+          if [ "$required" -eq 0 ]; then
+            echo "::error::$BASE_REF has no ruleset that requires a check, so nothing was merged."
+            exit 1
+          fi
+
+          if output=$(gh pr merge "$PR_URL" --auto --rebase --match-head-commit "$HEAD_SHA" 2>&1); then
+            echo "$output"
+            exit 0
+          fi
+
+          echo "$output"
+          # GitHub can refuse to let this token merge a change to a workflow file
+          if [[ "$output" == *'without `workflows` permission'* ]]; then
+            echo "::notice::This update changes a workflow file, so it waits for you to merge it."
+            exit 0
+          fi
+          exit 1
