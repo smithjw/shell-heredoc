@@ -40,6 +40,9 @@ const TS_CASE = ['source.ts', 'let x: number;', 'number', 'support.type.primitiv
 const SHELL_CASE = ['source.shell', 'echo $A', 'echo', 'support.function.builtin.shell'];
 const MARKDOWN_CASE = ['text.html.markdown', '# Title', 'Title', 'entity.name.section.markdown'];
 const APPLESCRIPT_CASE = ['source.applescript.shell-heredoc', 'display dialog "hi"', 'hi', 'string.quoted.double.applescript'];
+const RUBY_CASE = ['source.ruby', 'puts "a #{x}"', 'puts', 'support.function.kernel.ruby'];
+const PERL_CASE = ['source.perl', 'my $x = 1;', 'my', 'storage.modifier.perl'];
+const INI_CASE = ['source.ini', 'key = value', 'key', 'keyword.other.definition.ini'];
 const CASES = {
     JSON: JSON_CASE,
     YAML: YAML_CASE, YML: YAML_CASE,
@@ -51,6 +54,10 @@ const CASES = {
     SQL: ['source.sql', 'SELECT 1', 'SELECT', 'keyword.other.DML.sql'],
     HTML: ['text.html.basic', '<p>hi</p>', 'p', 'entity.name.tag.html'],
     MARKDOWN: MARKDOWN_CASE, MD: MARKDOWN_CASE,
+    RUBY: RUBY_CASE, RB: RUBY_CASE,
+    PERL: PERL_CASE, PL: PERL_CASE,
+    SWIFT: ['source.swift', 'let x: Int = 1', 'Int', 'support.type.swift'],
+    INI: INI_CASE, CONF: INI_CASE,
     APPLESCRIPT: APPLESCRIPT_CASE, OSA: APPLESCRIPT_CASE
 };
 
@@ -160,7 +167,11 @@ describe('highlighting grammar', () => {
         ['SQL', "SELECT 'a"],
         ['HTML', '<script>'],
         ['MD', '```js'],
-        ['OSA', 'tell application "Finder"']
+        ['OSA', 'tell application "Finder"'],
+        ['RUBY', '=begin'],
+        ['PERL', "my $x = 'a"],
+        ['SWIFT', '/* a'],
+        ['INI', 'a = "b']
     ]) {
         it(`stops at the closing delimiter when ${tag} code is left open: ${unclosed}`, () => {
             const [, body, more, close, after] = tokenize(`cat <<${tag}`, unclosed, 'x', tag, 'echo done');

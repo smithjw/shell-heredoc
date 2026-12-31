@@ -22,6 +22,10 @@
         "xml",
         "python",
         "javascript",
+        "applescript",
+        "ruby",
+        "perl",
+        "swift",
         "validation"
     ],
     "main": "./dist/extension.js",

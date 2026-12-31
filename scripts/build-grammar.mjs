@@ -18,6 +18,10 @@ const defs = [
     { tags: ['TS', 'TYPESCRIPT'], scope: 'source.ts' },
     { tags: ['MARKDOWN', 'MD'], scope: 'text.html.markdown' },
     { tags: ['PYTHON', 'PY'], scope: 'source.python' },
+    { tags: ['RUBY', 'RB'], scope: 'source.ruby' },
+    { tags: ['PERL', 'PL'], scope: 'source.perl' },
+    { tags: ['SWIFT'], scope: 'source.swift' },
+    { tags: ['INI', 'CONF'], scope: 'source.ini' },
     { tags: ['APPLESCRIPT', 'OSA'], scope: 'source.applescript.shell-heredoc' }
 ];
 

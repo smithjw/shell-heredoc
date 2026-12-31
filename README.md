@@ -26,6 +26,10 @@ This extension automatically detects and highlights code within heredoc blocks u
 | `typescript`  | `TS`, `TYPESCRIPT`     | no        |
 | `markdown`    | `MARKDOWN`, `MD`       | no        |
 | `applescript` | `APPLESCRIPT`, `OSA`   | no        |
+| `ruby`        | `RUBY`, `RB`           | no        |
+| `perl`        | `PERL`, `PL`           | no        |
+| `swift`       | `SWIFT`                | no        |
+| `ini`         | `INI`, `CONF`          | no        |
 
 ## Installation
 
@@ -83,7 +87,7 @@ PYTHON
 
 See the commit history for full details.
 
-- Syntax highlighting for 11 languages, automatically detected from the heredoc delimiter
+- Syntax highlighting for 15 languages, automatically detected from the heredoc delimiter
 - In-process validation for JSON, YAML, XML, Python, and JavaScript — no system interpreters required
 - Works with both quoted and unquoted heredoc markers
 
