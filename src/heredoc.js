@@ -8,11 +8,13 @@ const TAG_TO_HANDLER = {
     YML: 'yaml',
     XML: 'xml',
     PLIST: 'xml',
+    MOBILECONFIG: 'xml',
     PYTHON: 'python',
     PY: 'python',
     JS: 'javascript',
     JAVASCRIPT: 'javascript',
-    NODE: 'javascript'
+    NODE: 'javascript',
+    JXA: 'javascript'
 };
 
 // Finds the next line at or after a position whose normalized text equals a

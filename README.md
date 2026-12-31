@@ -17,15 +17,31 @@ This extension automatically detects and highlights code within heredoc blocks u
 | ------------- | ---------------------- | --------- |
 | `json`        | `JSON`                 | yes       |
 | `yaml`        | `YAML`, `YML`          | yes       |
-| `xml`         | `XML`, `PLIST`         | yes       |
+| `xml`         | `XML`, `PLIST`, `MOBILECONFIG` | yes |
 | `python`      | `PYTHON`, `PY`         | yes       |
-| `javascript`  | `JS`, `JAVASCRIPT`, `NODE` | yes   |
-| `shell`       | `SHELL`, `BASH`, `ZSH` | no        |
+| `javascript`  | `JS`, `JAVASCRIPT`, `NODE`, `JXA` | yes |
+| `shell`       | `SHELL`, `SH`, `BASH`, `ZSH` | no  |
 | `sql`         | `SQL`                  | no        |
 | `html`        | `HTML`                 | no        |
 | `typescript`  | `TS`, `TYPESCRIPT`     | no        |
 | `markdown`    | `MARKDOWN`, `MD`       | no        |
 | `applescript` | `APPLESCRIPT`, `OSA`   | no        |
+| `ruby`        | `RUBY`, `RB`           | no        |
+| `perl`        | `PERL`, `PL`           | no        |
+| `swift`       | `SWIFT`                | no        |
+| `ini`         | `INI`, `CONF`          | no        |
+| `toml`        | `TOML`                 | no        |
+| `graphql`     | `GRAPHQL`              | no        |
+
+With any other delimiter, such as `EOF`, the language is taken from the command that runs the heredoc, for highlighting only:
+
+```bash
+osascript <<EOF
+display dialog "Hello"
+EOF
+```
+
+This works for `osascript` (AppleScript, or JavaScript with `-l JavaScript`), `python3`, `node`, `ruby`, `perl`, `swift`, `bash`, `sh` and `zsh`, but not when the command runs something else and only reads the heredoc as input, as in `python3 script.py <<EOF`.
 
 ## Installation
 
@@ -83,7 +99,7 @@ PYTHON
 
 See the commit history for full details.
 
-- Syntax highlighting for 11 languages, automatically detected from the heredoc delimiter
+- Syntax highlighting for 17 languages, automatically detected from the heredoc delimiter or the command that runs it
 - In-process validation for JSON, YAML, XML, Python, and JavaScript — no system interpreters required
 - Works with both quoted and unquoted heredoc markers
 

@@ -6,6 +6,8 @@ Guidelines:
 - Keep edits minimal and focused; prefer pure JS dependencies for validation.
 - Avoid introducing external runtime requirements for validators (no system interpreters, no subprocesses).
 - For Python heredoc validation, we use `@zzzen/pyright-internal` to parse code in-process; for JavaScript we use `acorn`.
+- The aim is to highlight languages inside shell scripts, and check some of them. Don't register languages for files of their own, and don't rely on another extension being installed: use a grammar built into VS Code, or bundle a small one with `scripts/fetch-grammars.mjs`.
+- Never slow down VS Code starting or a file opening. VS Code tries every top-level pattern in the injection grammar on every line of every shell script, so add rules inside a gate, not beside it, and keep repeats atomic or bounded.
 - Follow existing patterns in `src/extension.js` and `src/languages/*` for new languages.
 
 Bundling model:
@@ -20,7 +22,7 @@ Adding a new language validator:
 2. Add the heredoc tag(s) → validator key in `TAG_TO_HANDLER` (`src/heredoc.js`).
 3. Add the key → validate function in `HANDLERS` (`src/extension.js`).
 4. Add a `shellHeredoc.validate.<key>` boolean setting (default true) in `package.json`.
-5. Add the highlighting scope mapping in `scripts/build-grammar.mjs` if the tag isn't already highlighted. Add each new tag to `CASES` in `test/grammar.test.js`.
+5. Add the highlighting scope mapping in `scripts/build-grammar.mjs` if the tag isn't already highlighted. Add each new tag to `CASES` in `test/grammar.test.js`. A command that runs the language from stdin goes in `commands`, in the same script.
 6. Add tests under `test/`, and a broken block, a valid block and the key to `scripts/smoke.js`.
 
 Error-handling convention: let a validator throw only for unexpected/internal failures (e.g. a bundled parser API breaking) — `extension.js` turns a throw into a visible diagnostic so the breakage isn't silent. Catch and translate the parser's *normal* syntax errors into the diagnostic shape above.
