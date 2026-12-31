@@ -136,6 +136,51 @@ describe('highlighting grammar', () => {
         assertToken(after, 'echo', 'support.function.builtin.shell');
     });
 
+    describe('SQL in JSON', () => {
+        const SELECT = ['SELECT', 'keyword.other.DML.sql'];
+        const assertInterval = (tokens) => assertToken(tokens, '60', 'constant.numeric.json');
+
+        for (const [name, line] of Object.entries({
+            'a query': '{"query": "SELECT a FROM b", "interval": 60}',
+            'a query with spaces around the colon': '{"query" : "SELECT a FROM b", "interval": 60}',
+            'a query that is last': '{"interval": 60, "query": "SELECT a FROM b"}',
+            'a list of queries': '{"load": ["SELECT a FROM b", "SELECT c FROM d"], "interval": 60}',
+            'a query with an escaped quote': '{"query": "SELECT \\"a\\" FROM b", "interval": 60}',
+            'a query with an open quote': '{"query": "SELECT \'a FROM b", "interval": 60}',
+            'a query with a comment': '{"query": "SELECT a FROM b -- c", "interval": 60}'
+        })) {
+            it(`highlights ${name}, and the JSON around it`, () => {
+                const [, body, close, after] = tokenize('cat <<JSON', line, 'JSON', 'echo done');
+                assertToken(body, ...SELECT);
+                assertInterval(body);
+                assertToken(body, 'interval', 'support.type.property-name.json');
+                assert.ok(!hasScope(body, 'invalid.illegal.expected-dictionary-separator.json'));
+                assert.ok(!hasScope(close, 'source.json'));
+                assertToken(after, 'echo', 'support.function.builtin.shell');
+            });
+        }
+
+        it('highlights a query continued over lines with backslashes', () => {
+            const [, , second, next] = tokenize('cat <<JSON', '{"query": "SELECT a \\', "  FROM b WHERE c = 'd'\",", '"interval": 60}', 'JSON');
+            assertToken(second, 'FROM', 'keyword.other.DML.sql');
+            assertToken(second, 'd', 'string.quoted.single.sql');
+            assertInterval(next);
+        });
+
+        it('stops at the closing delimiter when a query is left open', () => {
+            const [, , close, after] = tokenize('cat <<JSON', '{"query": "SELECT a', 'JSON', 'echo done');
+            assert.ok(!hasScope(close, 'source.json'));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        });
+
+        for (const line of ['{"a": "Select a file from the list"}', '{"query": "query { a }"}', '{"SELECT a FROM b": 1}', '{"a": 1} // "SELECT a FROM b"']) {
+            it(`leaves as JSON: ${line}`, () => {
+                const [, body] = tokenize('cat <<JSON', line, 'JSON');
+                assert.ok(!hasScope(body, 'meta.embedded.inline.sql'));
+            });
+        }
+    });
+
     it('does not end a block at a body line that merely mentions the tag', () => {
         const [, first, second] = tokenize('cat <<YAML', 'a: YAML', 'b: 1', 'YAML');
         assert.ok(hasScope(first, 'source.yaml'));

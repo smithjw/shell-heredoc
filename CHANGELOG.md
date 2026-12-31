@@ -8,6 +8,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Added
 
+- SQL queries inside `JSON` heredocs, as in an osquery config, are highlighted.
 - `NODE` is accepted as a tag for JavaScript heredocs, with highlighting and validation. Thanks [@AdrieanKhisbe](https://github.com/AdrieanKhisbe) for [#12](https://github.com/smithjw/shell-heredoc/pull/12)!
 
 ### Changed

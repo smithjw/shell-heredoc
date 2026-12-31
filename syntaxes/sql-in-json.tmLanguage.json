@@ -1,0 +1,51 @@
+{
+  "comment": "SQL in the strings of a JSON heredoc, as in an osquery config. Written by hand. VS Code only tries these patterns inside JSON that is inside a shell script.",
+  "scopeName": "shell.heredoc.sql-in-json",
+  "injectionSelector": "L:source.shell source.json -string -comment",
+  "patterns": [
+    {
+      "comment": "\"query\": \"SELECT ...\". The key is matched too, as a lookbehind can't skip spaces.",
+      "begin": "((\")query(\"))\\s*(:)\\s*(\")(?=\\s*(?i:select|with)\\b)",
+      "beginCaptures": {
+        "1": { "name": "string.json support.type.property-name.json" },
+        "2": { "name": "punctuation.support.type.property-name.begin.json" },
+        "3": { "name": "punctuation.support.type.property-name.end.json" },
+        "4": { "name": "punctuation.separator.dictionary.key-value.json" },
+        "5": { "name": "string.quoted.double.json punctuation.definition.string.begin.json" }
+      },
+      "end": "(\")\\s*(,)?",
+      "endCaptures": {
+        "1": { "name": "string.quoted.double.json punctuation.definition.string.end.json" },
+        "2": { "name": "punctuation.separator.dictionary.pair.json" }
+      },
+      "patterns": [{ "include": "#sql" }]
+    },
+    {
+      "comment": "Any other value that reads SELECT ... FROM ..., but not a sentence such as \"Select a file from the list\".",
+      "begin": "\"(?=\\s*(?:SELECT|select)\\s[^\"]*\\s(?:FROM|from)\\s)(?!(?:[^\"\\\\]|\\\\.)*+\"\\s*:)",
+      "beginCaptures": {
+        "0": { "name": "string.quoted.double.json punctuation.definition.string.begin.json" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "string.quoted.double.json punctuation.definition.string.end.json" }
+      },
+      "patterns": [{ "include": "#sql" }]
+    }
+  ],
+  "repository": {
+    "sql": {
+      "comment": "Takes the string up to its end or the end of the line, so SQL that leaves a quote open can't run past it.",
+      "match": "(?:[^\"\\\\]|\\\\.)+|\\\\$",
+      "name": "meta.embedded.inline.sql",
+      "captures": {
+        "0": {
+          "patterns": [
+            { "match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9a-fA-F]{4}|$)", "name": "constant.character.escape.json" },
+            { "include": "source.sql" }
+          ]
+        }
+      }
+    }
+  }
+}

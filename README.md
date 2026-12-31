@@ -58,6 +58,21 @@ for i in range(5):
 PYTHON
 ```
 
+SQL inside a JSON heredoc is highlighted too, for example in an [osquery](https://osquery.io) config:
+
+```bash
+cat << 'JSON' > /var/osquery/osquery.conf
+{
+  "schedule": {
+    "admins": {
+      "query": "SELECT username FROM users WHERE gid = 80;",
+      "interval": 3600
+    }
+  }
+}
+JSON
+```
+
 ## Requirements
 
 - VS Code 1.80.0 or higher

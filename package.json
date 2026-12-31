@@ -38,6 +38,13 @@
                 ]
             },
             {
+                "scopeName": "shell.heredoc.sql-in-json",
+                "path": "./syntaxes/sql-in-json.tmLanguage.json",
+                "injectTo": [
+                    "source.shell"
+                ]
+            },
+            {
                 "scopeName": "source.applescript.shell-heredoc",
                 "path": "./syntaxes/applescript.tmLanguage.json"
             }

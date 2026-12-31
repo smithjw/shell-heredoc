@@ -35,5 +35,6 @@ Common Tasks:
 Notes:
 - Large heredocs are skipped based on `shellHeredoc.maxBytes`.
 - Toggle validators via settings under `Shell Heredoc`.
+- `syntaxes/sql-in-json.tmLanguage.json` highlights a language inside another one inside the shell. It is written by hand, unlike the grammars that scripts generate.
 - `src/shell.js` is a small shell lexer used to find real heredoc operators (not ones in comments, strings or other heredocs) and the extent of `$...` expansions.
 - `src/body.js` turns a raw body into the text the shell would produce (tabs stripped for `<<-`, escapes and expansions processed when the delimiter is unquoted) and maps diagnostics back to the document. A new validator key needs an entry in its `FILLERS`.
