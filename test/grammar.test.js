@@ -96,7 +96,7 @@ describe('highlighting grammar', () => {
 
     it('covers every tag in the grammar, and every validated tag', () => {
         const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
-        const tags = patterns.flatMap(gate => gate.patterns).flatMap(p => p.while.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
+        const tags = patterns.flatMap(gate => gate.patterns).flatMap(p => p.while.match(/\(\?:([A-Z|]+)\)/)?.[1].split('|') ?? []);
         assert.deepStrictEqual(tags.sort(), Object.keys(CASES).sort());
         assert.deepStrictEqual(Object.keys(TAG_TO_HANDLER).filter(tag => !tags.includes(tag)), []);
     });
@@ -238,6 +238,78 @@ describe('highlighting grammar', () => {
             assertToken(after, 'echo', 'support.function.builtin.shell');
         });
     }
+
+    describe('by the command that runs the heredoc', () => {
+        for (const [opener, [scope, sample, text, tokenScope]] of [
+            ['osascript <<EOF', APPLESCRIPT_CASE],
+            ['/usr/bin/osascript <<-EndOfScript', APPLESCRIPT_CASE],
+            ['osascript - "$title" "$text" 2>/dev/null <<EOF', APPLESCRIPT_CASE],
+            ['launchctl asuser "$uid" sudo -u "$user" /usr/bin/osascript <<EOF', APPLESCRIPT_CASE],
+            ['osascript -l JavaScript <<EOF', JS_CASE],
+            ['args=$(/usr/bin/osascript -l "JavaScript" - "$1" <<\'EOF\'', JS_CASE],
+            ['x=$(python3 <<EOF', PYTHON_CASE],
+            ['x="$(python3 - "$1" <<\'EOF\'', PYTHON_CASE],
+            ["python3 - <<'EOF' \"$1\"", PYTHON_CASE],
+            ['/usr/local/bin/managed_python3 -u <<EOF >"$log" 2>&1', PYTHON_CASE],
+            ['node --input-type=module <<EOF', JS_CASE],
+            ['ruby <<EOF | sort', RUBY_CASE],
+            ['perl -w <<EOF || exit 1', PERL_CASE],
+            ['swift - <<EOF', CASES.SWIFT],
+            ['sudo bash -euo pipefail <<EOF', SHELL_CASE],
+            ['ssh host bash -s -- "$1" <<EOF', SHELL_CASE],
+            ['python3 - <<JSON', JSON_CASE] // a tag that names a language wins
+        ]) {
+            it(`highlights ${opener} as ${scope}`, () => {
+                const tag = opener.match(/<<-?\s*\W?(\w+)/)[1];
+                const [open, body, close, after] = tokenize(opener, sample, tag, 'echo done');
+                assertToken(open, tag, 'entity.name.tag.heredoc.shell');
+                assert.ok(body.every(t => t.scopes.includes(scope)));
+                assertToken(body, text, tokenScope);
+                assert.ok(!hasScope(close, tokenScope));
+                assertToken(after, 'echo', 'support.function.builtin.shell');
+            });
+        }
+
+        // The heredoc is input for a program from elsewhere, or isn't one at all.
+        for (const opener of [
+            'python3 -m json.tool <<EOF',
+            "python3 -c 'import sys' <<EOF",
+            'python3 script.py <<EOF',
+            'osascript dialog.scpt <<EOF',
+            "osascript -e 'beep' <<EOF",
+            'bash setup.sh <<EOF',
+            "bash -c 'cat' <<EOF",
+            'node app.js <<EOF',
+            './python3.sh <<EOF',
+            'mypython3 <<EOF',
+            'python3 --version; cat <<EOF',
+            '# osascript <<EOF',
+            'echo "osascript <<EOF"',
+            'python3 <<< EOF'
+        ]) {
+            it(`leaves the body alone after: ${opener}`, () => {
+                const [, body, , after] = tokenize(opener, 'x = 1', 'EOF', 'echo done');
+                assert.ok(!body.some(t => t.scopes.some(s => s.startsWith('source.'))));
+                assertToken(after, 'echo', 'support.function.builtin.shell');
+            });
+        }
+
+        it('ends at its own tag only', () => {
+            const [, body, close, after] = tokenize('python3 <<END', 'PY', 'END', 'echo done');
+            assert.ok(hasScope(body, 'source.python'));
+            assert.ok(!hasScope(close, 'source.python'));
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        });
+    });
+
+    it('ignores a heredoc that is only mentioned in the text of another', () => {
+        for (const [outer, mention] of [['cat <<USAGE', 'try: python3 <<EOF'], ["cat <<'USAGE'", 'cat <<JSON'], ['cat <<USAGE', 'cat <<JSON']]) {
+            const [, , , after] = tokenize(outer, mention, 'USAGE', 'echo done');
+            assertToken(after, 'echo', 'support.function.builtin.shell');
+        }
+        const [, , body] = tokenize('cat <<OUTER', '$(cat <<JSON', '{"a": 1}', 'JSON', ')', 'OUTER');
+        assertJsonBody(body);
+    });
 
     // VS Code tries these patterns on every line of every shell script, up to 20,000
     // characters. Time that grows with the square of the length takes seconds here.

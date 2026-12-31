@@ -25,6 +25,21 @@ const defs = [
     { tags: ['APPLESCRIPT', 'OSA'], scope: 'source.applescript.shell-heredoc' }
 ];
 
+// Commands that run their stdin as code, for heredocs whose tag names no language, as in
+// `osascript <<EOF`. `options` are the ones that still leave the program to stdin: a script
+// file, `python3 -m json.tool` or `bash -c` would make the heredoc plain data.
+const commandNames = String.raw`osascript|(?:managed_|munki-)?python(?:[23](?:\.\d{1,2})?)?|node|ruby|perl|swift|(?:ba|z)?sh`;
+const commands = [ // `ending` tells which command was matched; lookbehinds need a fixed length
+    { ending: 'osascript', options: String.raw`-i|-s\s*\w+`, last: String.raw`\s+-l\s*["']?JavaScript["']?`, scope: 'source.js' },
+    { ending: 'osascript', options: String.raw`-i|-s\s*\w+|-l\s*["']?AppleScript["']?`, scope: 'source.applescript.shell-heredoc' },
+    { ending: String.raw`python|python\d|python\d\.\d|python\d\.\d\d`, options: '-[a-bd-ln-zA-Z]+', scope: 'source.python' },
+    { ending: 'node', options: String.raw`--(?!eval|print)[\w-]+(?:=\S+)?`, scope: 'source.js' },
+    { ending: 'ruby', options: '-w', scope: 'source.ruby' },
+    { ending: 'perl', options: '-[wT]+', scope: 'source.perl' },
+    { ending: 'swift', scope: 'source.swift' },
+    { ending: 'sh', options: String.raw`-[a-bd-zA-Z]*o\s+\w+|-[a-bd-rt-zA-Z]+`, stdin: '-s?', scope: 'source.shell' }
+];
+
 // Scopes to approximate shell tokenization on the start line
 const beginCaptures = {
     "1": { "name": "keyword.operator.heredoc.shell" },          // << or <<-
@@ -103,11 +118,56 @@ const tagGate = gate(
     defs.map(tagRule)
 );
 
+// Matches from after the command's name to the end of the line, if its heredoc is the
+// program. The repeats are atomic or bounded, so a very long line can't make them slow.
+function commandPattern({ ending, options, last = '', stdin = '-' }) {
+    const flags = options ? String.raw`(?:\s+(?:${options})(?=[\s<]))*` : '';
+    // `-` (or `bash -s`) names stdin, and may be followed by arguments for the program.
+    const args = String.raw`(?:\s+(?:${stdin})(?=[\s<])(?>(?:[^<>|;&#"'\n]|"(?:[^"\\\n]|\\.)*+"|'[^'\n]*+'){0,500}))?`;
+    const redirects = String.raw`(?>(?:\s*(?:\d|&)?>{1,2}(?:&\d|\s*(?:"[^"\n]*"|[^\s<>|;&"']+))){0,4})`;
+    const heredoc = String.raw`(<<-?)\s*(\\?['"]?)(?!(?:${knownTags})(?![\w.-]))([A-Za-z_][\w.-]*)(['"]?)(?![\w.-])`;
+    return String.raw`(?<=${ending})(${flags}${last}${flags}${args}${redirects}\s*)${heredoc}(.*)$`;
+}
+
+const commandRule = (command) => ({
+    begin: String.raw`\G${commandPattern(command)}`,
+    while: String.raw`^(?!\s*\4\s*$)`, // only this heredoc's own tag ends it
+    contentName: command.scope,
+    patterns: [{ include: command.scope }],
+    beginCaptures: {
+        "1": {
+            "patterns": [
+                { "match": String.raw`(?<=\s)-[\w-]*`, "name": "string.unquoted.argument.shell constant.other.option.shell" },
+                { "match": String.raw`(?<=\s)[\w./:=-]+(?=\s|$)`, "name": "string.unquoted.argument.shell" },
+                { "include": "source.shell" }
+            ]
+        },
+        "2": beginCaptures["1"],
+        "3": beginCaptures["2"],
+        "4": beginCaptures["3"],
+        "5": beginCaptures["4"],
+        "6": { "patterns": [{ "include": "source.shell" }] }
+    }
+});
+
+// A command at the start of a word, with or without a path: /usr/bin/python3. The first two
+// lookaheads repeat what the rest checks, to keep this fast: words that can't be one of the
+// commands are skipped, and a line with no << is ruled out without looking at its words.
+const commandGate = gate(
+    String.raw`(?<![\w./~$}-])(?=[\w./~-]*(?:osascript|python|node|ruby|perl|swift|sh)[\s<\d.])(?=[^\n<]*<<(?!<))((?:[\w./~-]*/)?(?:${commandNames}))(?=[\s<])(?=${commands.map(commandPattern).join('|')})`,
+    { "1": { "patterns": [{ "include": "source.shell" }] } },
+    commands.map(commandRule)
+);
+
 const grammar = {
     scopeName: 'shell.heredoc.injections',
-    // Not in quoted strings, unless inside a command substitution: "$(cat <<JSON
-    injectionSelector: 'L:source.shell -string.quoted, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated',
-    patterns: [tagGate]
+    // Not in quoted strings or other heredocs, unless inside a command substitution: "$(cat <<JSON
+    injectionSelector: [
+        'L:source.shell -string.quoted -string.unquoted.heredoc',
+        ...['string.quoted', 'string.unquoted.heredoc'].flatMap(outer =>
+            ['meta.scope.subshell', 'string.interpolated'].map(inner => `L:${outer} ${inner}`))
+    ].join(', '),
+    patterns: [commandGate, tagGate]
 };
 
 // Ensure output directory and write the grammar

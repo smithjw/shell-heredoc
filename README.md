@@ -31,6 +31,16 @@ This extension automatically detects and highlights code within heredoc blocks u
 | `swift`       | `SWIFT`                | no        |
 | `ini`         | `INI`, `CONF`          | no        |
 
+With any other delimiter, such as `EOF`, the language is taken from the command that runs the heredoc, for highlighting only:
+
+```bash
+osascript <<EOF
+display dialog "Hello"
+EOF
+```
+
+This works for `osascript` (AppleScript, or JavaScript with `-l JavaScript`), `python3`, `node`, `ruby`, `perl`, `swift`, `bash`, `sh` and `zsh`, but not when the command runs something else and only reads the heredoc as input, as in `python3 script.py <<EOF`.
+
 ## Installation
 
 1. Open VS Code
@@ -87,7 +97,7 @@ PYTHON
 
 See the commit history for full details.
 
-- Syntax highlighting for 15 languages, automatically detected from the heredoc delimiter
+- Syntax highlighting for 15 languages, automatically detected from the heredoc delimiter or the command that runs it
 - In-process validation for JSON, YAML, XML, Python, and JavaScript — no system interpreters required
 - Works with both quoted and unquoted heredoc markers
 

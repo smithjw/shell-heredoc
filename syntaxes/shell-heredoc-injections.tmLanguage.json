@@ -1,7 +1,390 @@
 {
   "scopeName": "shell.heredoc.injections",
-  "injectionSelector": "L:source.shell -string.quoted, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated",
+  "injectionSelector": "L:source.shell -string.quoted -string.unquoted.heredoc, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated, L:string.unquoted.heredoc meta.scope.subshell, L:string.unquoted.heredoc string.interpolated",
   "patterns": [
+    {
+      "begin": "(?<![\\w./~$}-])(?=[\\w./~-]*(?:osascript|python|node|ruby|perl|swift|sh)[\\s<\\d.])(?=[^\\n<]*<<(?!<))((?:[\\w./~-]*/)?(?:osascript|(?:managed_|munki-)?python(?:[23](?:\\.\\d{1,2})?)?|node|ruby|perl|swift|(?:ba|z)?sh))(?=[\\s<])(?=(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*\\s+-l\\s*[\"']?JavaScript[\"']?(?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=python|python\\d|python\\d\\.\\d|python\\d\\.\\d\\d)((?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=node)((?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=ruby)((?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=perl)((?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=swift)((?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=sh)((?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-s?)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$)",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ]
+        }
+      },
+      "end": "(?!\\G)|^",
+      "patterns": [
+        {
+          "begin": "\\G(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*\\s+-l\\s*[\"']?JavaScript[\"']?(?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.applescript.shell-heredoc",
+          "patterns": [
+            {
+              "include": "source.applescript.shell-heredoc"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=python|python\\d|python\\d\\.\\d|python\\d\\.\\d\\d)((?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.python",
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=node)((?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=ruby)((?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.ruby",
+          "patterns": [
+            {
+              "include": "source.ruby"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=perl)((?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.perl",
+          "patterns": [
+            {
+              "include": "source.perl"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=swift)((?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.swift",
+          "patterns": [
+            {
+              "include": "source.swift"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=sh)((?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-s?)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "while": "^(?!\\s*\\4\\s*$)",
+          "contentName": "source.shell",
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?<=\\s)-[\\w-]*",
+                  "name": "string.unquoted.argument.shell constant.other.option.shell"
+                },
+                {
+                  "match": "(?<=\\s)[\\w./:=-]+(?=\\s|$)",
+                  "name": "string.unquoted.argument.shell"
+                },
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "4": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
     {
       "begin": "(<<-?)(?=()\\s*(\\\\?['\"]?)(JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$))",
       "beginCaptures": {

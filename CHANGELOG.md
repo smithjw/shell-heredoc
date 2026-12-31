@@ -11,10 +11,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - `NODE` is accepted as a tag for JavaScript heredocs, with highlighting and validation. Thanks [@AdrieanKhisbe](https://github.com/AdrieanKhisbe) for [#12](https://github.com/smithjw/shell-heredoc/pull/12)!
 - `JXA` is accepted as a tag for JavaScript, `MOBILECONFIG` for XML and `SH` for shell.
 - Highlighting for `RUBY` / `RB`, `PERL` / `PL`, `SWIFT` and `INI` / `CONF` heredocs.
+- Highlighting for heredocs with any other tag, such as `EOF`, when the command that runs them gives the language away: `osascript`, `python3`, `node`, `ruby`, `perl`, `swift`, `bash`, `sh` or `zsh`.
 
 ### Changed
 
-- Highlighting shell scripts takes less time: heredocs are now looked for with one pattern instead of one per language.
+- Highlighting shell scripts takes less time: heredocs are now looked for with two patterns instead of one per language.
 - Unquoted heredocs are validated as the shell would expand them: `{"n": $COUNT}` is accepted, and `\\`, `\$` and `` \` `` are unescaped first. Quoted heredocs (`<<'JSON'`) are still validated exactly as written.
 - Diagnostics are cleared when a script is closed.
 - Open scripts are validated again as soon as a `shellHeredoc` setting changes, instead of at the next edit.
@@ -29,6 +30,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Highlighting stops at the closing delimiter even when the embedded code leaves a string, bracket or comment open.
 - Heredocs followed by another command, such as `cat <<JSON && next`, are highlighted. So are ones with a redirect followed by a pipe.
 - Heredocs with arguments or a second redirect after the tag, such as `python3 - <<'PY' "$1"` and `cat <<JSON > out 2>&1`, are highlighted. So is `<<\JSON`.
+- `<<JSON` in the text of another heredoc no longer starts JSON highlighting.
 - `<<JSON` at the end of a quoted string, as in `echo "a <<JSON"`, no longer starts JSON highlighting.
 
 ## [0.3.1]
