@@ -17,10 +17,10 @@ This extension automatically detects and highlights code within heredoc blocks u
 | ------------- | ---------------------- | --------- |
 | `json`        | `JSON`                 | yes       |
 | `yaml`        | `YAML`, `YML`          | yes       |
-| `xml`         | `XML`, `PLIST`         | yes       |
+| `xml`         | `XML`, `PLIST`, `MOBILECONFIG` | yes |
 | `python`      | `PYTHON`, `PY`         | yes       |
-| `javascript`  | `JS`, `JAVASCRIPT`, `NODE` | yes   |
-| `shell`       | `SHELL`, `BASH`, `ZSH` | no        |
+| `javascript`  | `JS`, `JAVASCRIPT`, `NODE`, `JXA` | yes |
+| `shell`       | `SHELL`, `SH`, `BASH`, `ZSH` | no  |
 | `sql`         | `SQL`                  | no        |
 | `html`        | `HTML`                 | no        |
 | `typescript`  | `TS`, `TYPESCRIPT`     | no        |

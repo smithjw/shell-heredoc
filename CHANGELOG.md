@@ -9,6 +9,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 ### Added
 
 - `NODE` is accepted as a tag for JavaScript heredocs, with highlighting and validation. Thanks [@AdrieanKhisbe](https://github.com/AdrieanKhisbe) for [#12](https://github.com/smithjw/shell-heredoc/pull/12)!
+- `JXA` is accepted as a tag for JavaScript, `MOBILECONFIG` for XML and `SH` for shell.
 
 ### Changed
 

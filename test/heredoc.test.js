@@ -96,6 +96,12 @@ describe('heredoc.findBlocks', () => {
         assert.deepStrictEqual(tagsIn('cat <<NODE_ENV', 'text', 'NODE_ENV'), []);
     });
 
+    it('validates JXA as JavaScript and MOBILECONFIG as XML', () => {
+        assert.strictEqual(TAG_TO_HANDLER.JXA, 'javascript');
+        assert.strictEqual(TAG_TO_HANDLER.MOBILECONFIG, 'xml');
+        assert.deepStrictEqual(tagsIn("osascript -l JavaScript <<'JXA'", '1', 'JXA', 'cat <<MOBILECONFIG', '<a/>', 'MOBILECONFIG'), ['JXA', 'MOBILECONFIG']);
+    });
+
     it('handles several heredocs on one line', () => {
         const doc = fakeDoc(['diff <(cat <<JSON) <(cat <<YAML)', '{}', 'JSON', 'a: 1', 'YAML'].join('\n'));
         assert.deepStrictEqual(findBlocks(doc).map(b => [b.tag, b.startLine, b.endLine]), [['JSON', 1, 2], ['YAML', 3, 4]]);
