@@ -1,54 +1,5 @@
 const assert = require('assert');
-const Module = require('module');
-const { fakeDoc } = require('./helpers');
-
-const event = () => {
-    const listeners = [];
-    const subscribe = (fn) => { listeners.push(fn); return { dispose() { } }; };
-    subscribe.fire = (arg) => listeners.forEach(fn => fn(arg));
-    return subscribe;
-};
-
-function loadExtension(textDocuments = [], settings = {}) {
-    const published = new Map(); // uri -> diagnostics
-    const vscode = {
-        languages: {
-            createDiagnosticCollection: () => ({
-                set: (uri, diags) => published.set(uri.toString(), diags),
-                delete: (uri) => published.delete(uri.toString()),
-                dispose() { }
-            })
-        },
-        Range: class { constructor(...at) { this.at = at; } },
-        Diagnostic: class { constructor(range, message) { Object.assign(this, { range, message }); } },
-        DiagnosticSeverity: { Error: 0, Warning: 1, Information: 2, Hint: 3 },
-        workspace: {
-            textDocuments,
-            getConfiguration: () => ({ get: (key) => settings[key] }),
-            onDidOpenTextDocument: event(),
-            onDidChangeTextDocument: event(),
-            onDidSaveTextDocument: event(),
-            onDidCloseTextDocument: event(),
-            onDidChangeConfiguration: event()
-        },
-        window: { onDidChangeActiveTextEditor: event() },
-        commands: { registerCommand: () => ({ dispose() { } }) }
-    };
-    const load = Module._load;
-    const file = require.resolve('../src/extension');
-    delete require.cache[file];
-    Module._load = function (request, ...rest) {
-        return request === 'vscode' ? vscode : load.call(this, request, ...rest);
-    };
-    let extension;
-    try {
-        extension = require(file);
-        extension.activate({ subscriptions: [] });
-    } finally {
-        Module._load = load;
-    }
-    return { vscode, published, validateDoc: extension.validateDoc };
-}
+const { fakeDoc, loadExtension } = require('./helpers');
 
 const script = (name, body = '{"a": }', props) =>
     fakeDoc(['cat <<JSON', body, 'JSON'].join('\n'), { uri: { toString: () => `file:///${name}` }, ...props });

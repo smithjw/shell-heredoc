@@ -86,7 +86,7 @@
     },
     "scripts": {
         "build": "node scripts/build-grammar.mjs && node scripts/build.mjs",
-        "dev": "esbuild src/extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --main-fields=module,main --watch=forever --sourcemap --outfile=dist/extension.js",
+        "dev": "node scripts/build.mjs --watch",
         "vscode:prepublish": "pnpm run build",
         "smoke": "node scripts/smoke.js",
         "package": "rm -rf node_modules dist && pnpm install --frozen-lockfile && pnpm run build && pnpm run smoke && vsce package --no-dependencies",
