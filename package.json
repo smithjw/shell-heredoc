@@ -26,6 +26,8 @@
         "ruby",
         "perl",
         "swift",
+        "toml",
+        "graphql",
         "validation"
     ],
     "main": "./dist/extension.js",
@@ -44,6 +46,14 @@
             {
                 "scopeName": "source.applescript.shell-heredoc",
                 "path": "./syntaxes/applescript.tmLanguage.json"
+            },
+            {
+                "scopeName": "source.toml.shell-heredoc",
+                "path": "./syntaxes/toml.tmLanguage.json"
+            },
+            {
+                "scopeName": "source.graphql.shell-heredoc",
+                "path": "./syntaxes/graphql.tmLanguage.json"
             }
         ],
         "configuration": {

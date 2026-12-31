@@ -6,7 +6,8 @@ import path from 'node:path';
 
 const outPath = path.join(process.cwd(), 'syntaxes', 'shell-heredoc-injections.tmLanguage.json');
 
-// Define heredoc tag sets and the injected language scopes
+// Define heredoc tag sets and the injected language scopes. Scopes come from VS Code's own
+// grammars, or for `*.shell-heredoc` from the ones bundled by scripts/fetch-grammars.mjs.
 const defs = [
     { tags: ['JSON'], scope: 'source.json' },
     { tags: ['YAML', 'YML'], scope: 'source.yaml' },
@@ -22,7 +23,9 @@ const defs = [
     { tags: ['PERL', 'PL'], scope: 'source.perl' },
     { tags: ['SWIFT'], scope: 'source.swift' },
     { tags: ['INI', 'CONF'], scope: 'source.ini' },
-    { tags: ['APPLESCRIPT', 'OSA'], scope: 'source.applescript.shell-heredoc' }
+    { tags: ['APPLESCRIPT', 'OSA'], scope: 'source.applescript.shell-heredoc' },
+    { tags: ['TOML'], scope: 'source.toml.shell-heredoc' },
+    { tags: ['GRAPHQL'], scope: 'source.graphql.shell-heredoc' }
 ];
 
 // Commands that run their stdin as code, for heredocs whose tag names no language, as in

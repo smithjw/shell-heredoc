@@ -30,6 +30,8 @@ This extension automatically detects and highlights code within heredoc blocks u
 | `perl`        | `PERL`, `PL`           | no        |
 | `swift`       | `SWIFT`                | no        |
 | `ini`         | `INI`, `CONF`          | no        |
+| `toml`        | `TOML`                 | no        |
+| `graphql`     | `GRAPHQL`              | no        |
 
 With any other delimiter, such as `EOF`, the language is taken from the command that runs the heredoc, for highlighting only:
 
@@ -97,7 +99,7 @@ PYTHON
 
 See the commit history for full details.
 
-- Syntax highlighting for 15 languages, automatically detected from the heredoc delimiter or the command that runs it
+- Syntax highlighting for 17 languages, automatically detected from the heredoc delimiter or the command that runs it
 - In-process validation for JSON, YAML, XML, Python, and JavaScript — no system interpreters required
 - Works with both quoted and unquoted heredoc markers
 

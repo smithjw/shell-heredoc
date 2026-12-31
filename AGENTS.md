@@ -6,6 +6,7 @@ Guidelines:
 - Keep edits minimal and focused; prefer pure JS dependencies for validation.
 - Avoid introducing external runtime requirements for validators (no system interpreters, no subprocesses).
 - For Python heredoc validation, we use `@zzzen/pyright-internal` to parse code in-process; for JavaScript we use `acorn`.
+- The aim is to highlight languages inside shell scripts, and check some of them. Don't register languages for files of their own, and don't rely on another extension being installed: use a grammar built into VS Code, or bundle a small one with `scripts/fetch-grammars.mjs`.
 - Never slow down VS Code starting or a file opening. VS Code tries every top-level pattern in the injection grammar on every line of every shell script, so add rules inside a gate, not beside it, and keep repeats atomic or bounded.
 - Follow existing patterns in `src/extension.js` and `src/languages/*` for new languages.
 

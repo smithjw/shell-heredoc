@@ -12,6 +12,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - `JXA` is accepted as a tag for JavaScript, `MOBILECONFIG` for XML and `SH` for shell.
 - Highlighting for `RUBY` / `RB`, `PERL` / `PL`, `SWIFT` and `INI` / `CONF` heredocs.
 - Highlighting for heredocs with any other tag, such as `EOF`, when the command that runs them gives the language away: `osascript`, `python3`, `node`, `ruby`, `perl`, `swift`, `bash`, `sh` or `zsh`.
+- Highlighting for `TOML` and `GRAPHQL` heredocs, using bundled grammars from [textmate/toml.tmbundle](https://github.com/textmate/toml.tmbundle) and [graphql/graphiql](https://github.com/graphql/graphiql) (MIT).
 
 ### Changed
 

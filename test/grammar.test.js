@@ -58,6 +58,8 @@ const CASES = {
     PERL: PERL_CASE, PL: PERL_CASE,
     SWIFT: ['source.swift', 'let x: Int = 1', 'Int', 'support.type.swift'],
     INI: INI_CASE, CONF: INI_CASE,
+    TOML: ['source.toml.shell-heredoc', 'count = 1', '1', 'constant.numeric.integer.toml'],
+    GRAPHQL: ['source.graphql.shell-heredoc', 'query q { a }', 'query', 'keyword.operation.graphql'],
     APPLESCRIPT: APPLESCRIPT_CASE, OSA: APPLESCRIPT_CASE
 };
 
@@ -176,7 +178,9 @@ describe('highlighting grammar', () => {
         ['RUBY', '=begin'],
         ['PERL', "my $x = 'a"],
         ['SWIFT', '/* a'],
-        ['INI', 'a = "b']
+        ['INI', 'a = "b'],
+        ['TOML', 'a = """b'],
+        ['GRAPHQL', 'query q {']
     ]) {
         it(`stops at the closing delimiter when ${tag} code is left open: ${unclosed}`, () => {
             const [, body, more, close, after] = tokenize(`cat <<${tag}`, unclosed, 'x', tag, 'echo done');

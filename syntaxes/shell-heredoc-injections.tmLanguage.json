@@ -3,7 +3,7 @@
   "injectionSelector": "L:source.shell -string.quoted -string.unquoted.heredoc, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated, L:string.unquoted.heredoc meta.scope.subshell, L:string.unquoted.heredoc string.interpolated",
   "patterns": [
     {
-      "begin": "(?<![\\w./~$}-])(?=[\\w./~-]*(?:osascript|python|node|ruby|perl|swift|sh)[\\s<\\d.])(?=[^\\n<]*<<(?!<))((?:[\\w./~-]*/)?(?:osascript|(?:managed_|munki-)?python(?:[23](?:\\.\\d{1,2})?)?|node|ruby|perl|swift|(?:ba|z)?sh))(?=[\\s<])(?=(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*\\s+-l\\s*[\"']?JavaScript[\"']?(?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=python|python\\d|python\\d\\.\\d|python\\d\\.\\d\\d)((?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=node)((?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=ruby)((?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=perl)((?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=swift)((?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=sh)((?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-s?)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$)",
+      "begin": "(?<![\\w./~$}-])(?=[\\w./~-]*(?:osascript|python|node|ruby|perl|swift|sh)[\\s<\\d.])(?=[^\\n<]*<<(?!<))((?:[\\w./~-]*/)?(?:osascript|(?:managed_|munki-)?python(?:[23](?:\\.\\d{1,2})?)?|node|ruby|perl|swift|(?:ba|z)?sh))(?=[\\s<])(?=(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*\\s+-l\\s*[\"']?JavaScript[\"']?(?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=python|python\\d|python\\d\\.\\d|python\\d\\.\\d\\d)((?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=node)((?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=ruby)((?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=perl)((?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=swift)((?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$|(?<=sh)((?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-s?)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$)",
       "beginCaptures": {
         "1": {
           "patterns": [
@@ -16,7 +16,7 @@
       "end": "(?!\\G)|^",
       "patterns": [
         {
-          "begin": "\\G(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*\\s+-l\\s*[\"']?JavaScript[\"']?(?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*\\s+-l\\s*[\"']?JavaScript[\"']?(?:\\s+(?:-i|-s\\s*\\w+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.js",
           "patterns": [
@@ -62,7 +62,7 @@
           }
         },
         {
-          "begin": "\\G(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=osascript)((?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-i|-s\\s*\\w+|-l\\s*[\"']?AppleScript[\"']?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.applescript.shell-heredoc",
           "patterns": [
@@ -108,7 +108,7 @@
           }
         },
         {
-          "begin": "\\G(?<=python|python\\d|python\\d\\.\\d|python\\d\\.\\d\\d)((?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=python|python\\d|python\\d\\.\\d|python\\d\\.\\d\\d)((?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-ln-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.python",
           "patterns": [
@@ -154,7 +154,7 @@
           }
         },
         {
-          "begin": "\\G(?<=node)((?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=node)((?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:--(?!eval|print)[\\w-]+(?:=\\S+)?)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.js",
           "patterns": [
@@ -200,7 +200,7 @@
           }
         },
         {
-          "begin": "\\G(?<=ruby)((?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=ruby)((?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-w)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.ruby",
           "patterns": [
@@ -246,7 +246,7 @@
           }
         },
         {
-          "begin": "\\G(?<=perl)((?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=perl)((?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-[wT]+)(?=[\\s<]))*(?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.perl",
           "patterns": [
@@ -292,7 +292,7 @@
           }
         },
         {
-          "begin": "\\G(?<=swift)((?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=swift)((?:\\s+(?:-)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.swift",
           "patterns": [
@@ -338,7 +338,7 @@
           }
         },
         {
-          "begin": "\\G(?<=sh)((?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-s?)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
+          "begin": "\\G(?<=sh)((?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-[a-bd-zA-Z]*o\\s+\\w+|-[a-bd-rt-zA-Z]+)(?=[\\s<]))*(?:\\s+(?:-s?)(?=[\\s<])(?>(?:[^<>|;&#\"'\\n]|\"(?:[^\"\\\\\\n]|\\\\.)*+\"|'[^'\\n]*+'){0,500}))?(?>(?:\\s*(?:\\d|&)?>{1,2}(?:&\\d|\\s*(?:\"[^\"\\n]*\"|[^\\s<>|;&\"']+))){0,4})\\s*)(<<-?)\\s*(\\\\?['\"]?)(?!(?:JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(?![\\w.-]))([A-Za-z_][\\w.-]*)(['\"]?)(?![\\w.-])(.*)$",
           "while": "^(?!\\s*\\4\\s*$)",
           "contentName": "source.shell",
           "patterns": [
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "begin": "(<<-?)(?=()\\s*(\\\\?['\"]?)(JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$))",
+      "begin": "(<<-?)(?=()\\s*(\\\\?['\"]?)(JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA|TOML|GRAPHQL)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$))",
       "beginCaptures": {
         "1": {
           "name": "keyword.operator.heredoc.shell"
@@ -1521,6 +1521,166 @@
           "patterns": [
             {
               "include": "source.applescript.shell-heredoc"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(TOML)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:TOML)\\s*$)",
+          "contentName": "source.toml.shell-heredoc",
+          "patterns": [
+            {
+              "include": "source.toml.shell-heredoc"
+            }
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(GRAPHQL)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:GRAPHQL)\\s*$)",
+          "contentName": "source.graphql.shell-heredoc",
+          "patterns": [
+            {
+              "include": "source.graphql.shell-heredoc"
             }
           ],
           "beginCaptures": {
