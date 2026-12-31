@@ -1,0 +1,135 @@
+{
+    "name": "shell-heredoc",
+    "displayName": "shell-heredoc",
+    "description": "Highlights and validates JSON / YAML / XML / Python / JavaScript inside shell heredoc blocks",
+    "version": "0.3.1",
+    "repository": "https://github.com/smithjw/shell-heredoc",
+    "publisher": "smithjw",
+    "icon": "images/icon.png",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "keywords": [
+        "bash",
+        "shell",
+        "heredoc",
+        "json",
+        "yaml",
+        "yml",
+        "xml",
+        "python",
+        "javascript",
+        "applescript",
+        "ruby",
+        "perl",
+        "swift",
+        "toml",
+        "graphql",
+        "validation"
+    ],
+    "main": "./dist/extension.js",
+    "activationEvents": [
+        "onLanguage:shellscript"
+    ],
+    "contributes": {
+        "grammars": [
+            {
+                "scopeName": "shell.heredoc.injections",
+                "path": "./syntaxes/shell-heredoc-injections.tmLanguage.json",
+                "injectTo": [
+                    "source.shell"
+                ]
+            },
+            {
+                "scopeName": "source.applescript.shell-heredoc",
+                "path": "./syntaxes/applescript.tmLanguage.json"
+            },
+            {
+                "scopeName": "source.toml.shell-heredoc",
+                "path": "./syntaxes/toml.tmLanguage.json"
+            },
+            {
+                "scopeName": "source.graphql.shell-heredoc",
+                "path": "./syntaxes/graphql.tmLanguage.json"
+            },
+            {
+                "scopeName": "shell.heredoc.layers",
+                "path": "./syntaxes/layers.tmLanguage.json",
+                "injectTo": [
+                    "source.shell"
+                ]
+            }
+        ],
+        "configuration": {
+            "title": "Shell Heredoc",
+            "properties": {
+                "shellHeredoc.validate.json": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Validate JSON heredocs."
+                },
+                "shellHeredoc.validate.yaml": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Validate YAML/YML heredocs."
+                },
+                "shellHeredoc.validate.xml": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Validate XML and PLIST heredocs."
+                },
+                "shellHeredoc.validate.python": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Validate Python heredocs."
+                },
+                "shellHeredoc.validate.javascript": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Validate JavaScript heredocs."
+                },
+                "shellHeredoc.maxBytes": {
+                    "type": "number",
+                    "default": 200000,
+                    "description": "Skip validation for large heredocs (bytes)."
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "shellHeredoc.revalidateCurrent",
+                "title": "Shell Heredoc: Revalidate Current File"
+            }
+        ]
+    },
+    "scripts": {
+        "build": "node scripts/build-grammar.mjs && node scripts/build.mjs",
+        "dev": "esbuild src/extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --main-fields=module,main --watch=forever --sourcemap --outfile=dist/extension.js",
+        "vscode:prepublish": "pnpm run build",
+        "smoke": "node scripts/smoke.js",
+        "package": "rm -rf node_modules dist && pnpm install --frozen-lockfile && pnpm run build && pnpm run smoke && vsce package --no-dependencies",
+        "publish": "rm -rf node_modules dist && pnpm install --frozen-lockfile && pnpm run build && pnpm run smoke && vsce publish --no-dependencies",
+        "test": "mocha --recursive test",
+        "clean": "rm -rf dist *.vsix"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@vscode/vsce": "^4.1.1",
+        "@zzzen/pyright-internal": "1.2.0-dev.20251207",
+        "acorn": "^8.19.2",
+        "assert": "^2.1.0",
+        "esbuild": "^0.28.2",
+        "fast-xml-parser": "^5.12.1",
+        "js-yaml": "^5.6.0",
+        "mocha": "^12.0.3",
+        "tm-grammars": "^1.34.4",
+        "vscode-json-languageservice": "^5.7.2",
+        "vscode-languageserver-textdocument": "^1.0.16",
+        "vscode-oniguruma": "^2.0.1",
+        "vscode-textmate": "^9.4.1"
+    },
+    "packageManager": "pnpm@10.16.1"
+}

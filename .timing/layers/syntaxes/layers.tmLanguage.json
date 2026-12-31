@@ -1,0 +1,28 @@
+{
+  "scopeName": "shell.heredoc.layers",
+  "injectionSelector": "L:source.shell source.json -string, L:source.shell source.json.comments -string",
+  "patterns": [
+    {
+      "begin": "(\")(query)(\")\\s*(:)\\s*(\")(?i)(?=\\s*(?:select|with)\\b)",
+      "beginCaptures": {
+        "1": {"name": "support.type.property-name.json"}, "2": {"name": "support.type.property-name.json"}, "3": {"name": "support.type.property-name.json"},
+        "4": {"name": "punctuation.separator.dictionary.key-value.json"}, "5": {"name": "string.quoted.double.json punctuation.definition.string.begin.json"}
+      },
+      "end": "(\")\\s*(,)?",
+      "endCaptures": {"1": {"name": "string.quoted.double.json punctuation.definition.string.end.json"}, "2": {"name": "punctuation.separator.dictionary.pair.json"}},
+      "patterns": [{"include": "#sql"}]
+    },
+    {
+      "begin": "\"(?i)(?=\\s*select\\s[^\"]*\\sfrom\\s)", "beginCaptures": {"0": {"name": "string.quoted.double.json punctuation.definition.string.begin.json"}},
+      "end": "\"", "endCaptures": {"0": {"name": "string.quoted.double.json punctuation.definition.string.end.json"}},
+      "patterns": [{"include": "#sql"}]
+    }
+  ],
+  "repository": {
+    "sql": {
+      "match": "(?:[^\"\\\\]|\\\\.)+|\\\\$",
+      "name": "meta.embedded.inline.sql",
+      "captures": {"0": {"patterns": [{"match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9a-fA-F]{4}|$)", "name": "constant.character.escape.json"}, {"include": "source.sql"}]}}
+    }
+  }
+}
