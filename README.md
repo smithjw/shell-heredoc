@@ -73,9 +73,11 @@ cat << 'JSON' > /var/osquery/osquery.conf
 JSON
 ```
 
+The queries in an osquery config are also checked for syntax errors, with the SQLite built into VS Code. Table, column and function names are not checked.
+
 ## Requirements
 
-- VS Code 1.80.0 or higher
+- VS Code 1.80.0 or higher (1.101.0 for SQL validation)
 - No additional dependencies required
 
 ## Extension Settings
@@ -87,6 +89,7 @@ JSON
 | `shellHeredoc.validate.xml` | `true` | Validate XML and PLIST heredocs. |
 | `shellHeredoc.validate.python` | `true` | Validate Python heredocs. |
 | `shellHeredoc.validate.javascript` | `true` | Validate JavaScript heredocs. |
+| `shellHeredoc.validate.sql` | `true` | Validate SQL queries in osquery configs in JSON heredocs. |
 | `shellHeredoc.maxBytes` | `200000` | Skip validation for heredocs larger than this many bytes. |
 
 ## Known Issues

@@ -57,9 +57,10 @@ const broken = fakeDoc('broken', [
     ['cat <<YAML', 'a: [1, 2', 'YAML'],
     ['cat <<XML', '<a><b></a>', 'XML'],
     ['cat <<PY', 'def f(:', 'PY'],
-    ['cat <<JS', 'const x = ;', 'JS']
+    ['cat <<JS', 'const x = ;', 'JS'],
+    ['cat <<JSON', '{"views": {"a": "SELECT b c d"}}', 'JSON'] // checked with the SQLite in Node, which older versions lack
 ]);
-const LANGUAGES = ['json', 'yaml', 'xml', 'python', 'javascript'];
+const LANGUAGES = ['json', 'yaml', 'xml', 'python', 'javascript', 'sql'];
 
 // A parser that rejects everything would satisfy the checks on the broken script.
 const valid = fakeDoc('valid', [
@@ -67,7 +68,8 @@ const valid = fakeDoc('valid', [
     ['cat <<YAML', 'a: !Ref B', 'b: [1, 2]', 'YAML'],
     ['cat <<XML', '<a><b c="1"/></a>', 'XML'],
     ['cat <<PY', 'def f(x: int = 1) -> int:', '    return x', 'PY'],
-    ['cat <<JS', 'const x = await f?.();', 'JS']
+    ['cat <<JS', 'const x = await f?.();', 'JS'],
+    ['cat <<JSON', '{"views": {"a": "SELECT b AS c FROM d"}}', 'JSON']
 ]);
 
 const bundlePath = path.resolve(process.argv[2] ?? path.join(__dirname, '..', 'dist', 'extension.js'));

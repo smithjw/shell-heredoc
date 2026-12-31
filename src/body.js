@@ -11,7 +11,8 @@ const FILLERS = {
     yaml: [n => `x${n}`, () => '', n => `x${n}: 0`],
     xml: [n => `x${n}`, () => '', n => `x${n}="0"`, n => `<x${n}/>`],
     python: [n => `x${n}`, () => ''],
-    javascript: [n => `x${n}`, () => '']
+    javascript: [n => `x${n}`, () => ''],
+    sql: [n => `x${n}`, () => '']
 };
 const FILLER_BASE = 7310000;
 const FILLER_IN_MESSAGE = /x?(731\d{4})(?!\d)/g;
@@ -164,6 +165,8 @@ async function validateBody(raw, block, key, validate) {
         }
         if (best === before) break;
     }
+    // A variable can hold any part of a query, so an error in or right after one proves nothing.
+    if (key === 'sql') best = best.filter(r => !expansions.some(p => p.start < r.end && touches(raw, p, r)));
 
     const lineStarts = lineStartsOf(raw);
     const toPosition = (offset) => {
