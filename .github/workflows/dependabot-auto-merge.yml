@@ -3,11 +3,11 @@ name: Dependabot auto-merge
 # Queues Dependabot's minor and patch updates to merge, by rebase, once the
 # checks that main requires have passed. Major updates wait for a person.
 #
-# pull_request_target runs the copy of this file on main, so a pull request can't
-# change what runs here. Never check out or run the pull request's code in this
-# workflow, because its token can write to the repository.
+# Runs on pull_request because GitHub blocks pull_request_target in public
+# repositories unless a policy allows it (since December 2, 2026). Never check out
+# or run the pull request's code here, because the token can write to the repository.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, reopened, synchronize]
 
