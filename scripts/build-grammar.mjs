@@ -49,12 +49,15 @@ const beginCaptures = {
     "20": { "patterns": [{ "include": "source.shell" }] }        // any other rest of the line
 };
 
-function ruleFor(tags, injectedScope) {
-    // Escape and build tag alternation
-    const tagAlt = tags.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+// VS Code tries each pattern in the grammar on every part of every line of every shell
+// script, so it has gates in place of a pattern per language. A gate matches the start of
+// a heredoc only if one of its rules will highlight it, and that rule takes over from
+// there. Its `end` matches as soon as the rule is done, before the closing tag.
+const gate = (begin, beginCaptures, rules) => ({ begin, beginCaptures, end: String.raw`(?!\G)|^`, patterns: rules });
 
-    // Begin:
-    // (1) << or <<-
+// Matches a heredoc's opening line from after the << to the end.
+function tagPattern(tagAlt) {
+    // (1) << or <<-, matched by the gate
     // (2) optional quote before tag
     // (3) tag
     // (4) optional quote after tag
@@ -67,12 +70,16 @@ function ruleFor(tags, injectedScope) {
     // Or, when the rest of the line is anything else, such as arguments: (20). Not when
     // it closes arithmetic, where << is a shift: (( x << SH )).
     // Anchor to end of line to avoid spilling onto next lines.
-    const heredoc = String.raw`(<<-?)\s*(\\?['"]?)(${tagAlt})(['"]?)(?!\w)`;
+    const heredoc = String.raw`()\s*(\\?['"]?)(${tagAlt})(['"]?)(?!\w)`;
     const redirect = String.raw`(\d+)?\s*(>>?|<<?|>&|&>|>\||<>&?)\s*(?:(\")(?:(?:[^"\\$]|\\.|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*))*)(\")|(')([^']*)(')|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*)|([^\t #]+))`;
     const pipeline = String.raw`(\|(?!\|)&?)\s*([^#\n]*?)`;
     const list = String.raw`(&&|\|\||;|&(?!>))(.*)`;
     const known = String.raw`(?:\s*${redirect})?(?:\s*(?:${pipeline}|${list}))?\s*(#.*)?$`;
-    const begin = String.raw`${heredoc}(?:${known}|(?!.*\)\))(\s.*)$)`;
+    return String.raw`${heredoc}(?:${known}|(?!.*\)\))(\s.*)$)`;
+}
+
+function tagRule({ tags, scope }) {
+    const tagAlt = tags.join('|');
 
     // While: every line up to one holding just the tag. Unlike an `end` pattern, this
     // is checked before the embedded grammar sees the line, so code that leaves a
@@ -80,19 +87,27 @@ function ruleFor(tags, injectedScope) {
     const whilePattern = String.raw`^(?!\s*(?:${tagAlt})\s*$)`;
 
     return {
-        begin,
+        // The lookbehind stops the closing tag from being taken for a new opening one.
+        begin: String.raw`\G(?<=<<|<<-)${tagPattern(tagAlt)}`,
         while: whilePattern,
-        contentName: injectedScope,
-        patterns: [{ include: injectedScope }],
+        contentName: scope,
+        patterns: [{ include: scope }],
         beginCaptures
     };
 }
+
+const knownTags = defs.flatMap(def => def.tags).join('|');
+const tagGate = gate(
+    String.raw`(<<-?)(?=${tagPattern(knownTags)})`,
+    { "1": beginCaptures["1"] },
+    defs.map(tagRule)
+);
 
 const grammar = {
     scopeName: 'shell.heredoc.injections',
     // Not in quoted strings, unless inside a command substitution: "$(cat <<JSON
     injectionSelector: 'L:source.shell -string.quoted, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated',
-    patterns: defs.map(def => ruleFor(def.tags, def.scope))
+    patterns: [tagGate]
 };
 
 // Ensure output directory and write the grammar

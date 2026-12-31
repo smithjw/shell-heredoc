@@ -87,6 +87,7 @@ describe('highlighting grammar', () => {
             assertToken(open, tag, 'entity.name.tag.heredoc.shell');
             assert.ok(body.every(t => t.scopes.includes(scope)));
             assertToken(body, text, tokenScope);
+            assert.deepStrictEqual(close.map(t => t.text), [tag]);
             assert.ok(!hasScope(close, scope));
             assert.ok(!hasScope(after, scope));
             assertToken(after, 'echo', 'support.function.builtin.shell');
@@ -95,7 +96,7 @@ describe('highlighting grammar', () => {
 
     it('covers every tag in the grammar, and every validated tag', () => {
         const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
-        const tags = patterns.flatMap(p => p.while.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
+        const tags = patterns.flatMap(gate => gate.patterns).flatMap(p => p.while.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
         assert.deepStrictEqual(tags.sort(), Object.keys(CASES).sort());
         assert.deepStrictEqual(Object.keys(TAG_TO_HANDLER).filter(tag => !tags.includes(tag)), []);
     });
@@ -237,4 +238,19 @@ describe('highlighting grammar', () => {
             assertToken(after, 'echo', 'support.function.builtin.shell');
         });
     }
+
+    // VS Code tries these patterns on every line of every shell script, up to 20,000
+    // characters. Time that grows with the square of the length takes seconds here.
+    it('patterns stay fast on very long lines', () => {
+        const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
+        for (const unit of ['a/', 'python3 ', 'python3 - ', "python3 - 'a ", 'python3 -u ', 'python3 >a ', 'python3 <<', 'osascript -s a ', 'bash -o a ', 'bash -s a ', 'node --a=b ', 'cat <<PY ', 'cat <<PY > ']) {
+            const line = new oniguruma.OnigString(unit.repeat(20000 / unit.length));
+            for (const { begin, contentName = 'a gate' } of [...patterns, ...patterns.flatMap(gate => gate.patterns)]) {
+                const start = Date.now();
+                new oniguruma.OnigScanner([begin]).findNextMatchSync(line, 0);
+                const ms = Date.now() - start;
+                assert.ok(ms < 500, `${contentName} took ${ms} ms on ${JSON.stringify(unit)} repeated`);
+            }
+        }
+    }).timeout(30000);
 });

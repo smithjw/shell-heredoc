@@ -3,1204 +3,1215 @@
   "injectionSelector": "L:source.shell -string.quoted, L:string.quoted meta.scope.subshell, L:string.quoted string.interpolated",
   "patterns": [
     {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(JSON)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:JSON)\\s*$)",
-      "contentName": "source.json",
-      "patterns": [
-        {
-          "include": "source.json"
-        }
-      ],
+      "begin": "(<<-?)(?=()\\s*(\\\\?['\"]?)(JSON|YAML|YML|SHELL|SH|BASH|ZSH|SQL|HTML|XML|PLIST|MOBILECONFIG|JS|JAVASCRIPT|NODE|JXA|TS|TYPESCRIPT|MARKDOWN|MD|PYTHON|PY|RUBY|RB|PERL|PL|SWIFT|INI|CONF|APPLESCRIPT|OSA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$))",
       "beginCaptures": {
         "1": {
           "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
-          "patterns": [
-            {
-              "include": "source.shell"
-            }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
-            }
-          ]
         }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(YAML|YML)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:YAML|YML)\\s*$)",
-      "contentName": "source.yaml",
+      },
+      "end": "(?!\\G)|^",
       "patterns": [
         {
-          "include": "source.yaml"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(JSON)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:JSON)\\s*$)",
+          "contentName": "source.json",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.json"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(SHELL|SH|BASH|ZSH)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:SHELL|SH|BASH|ZSH)\\s*$)",
-      "contentName": "source.shell",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.shell"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(YAML|YML)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:YAML|YML)\\s*$)",
+          "contentName": "source.yaml",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.yaml"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(SQL)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:SQL)\\s*$)",
-      "contentName": "source.sql",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.sql"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(SHELL|SH|BASH|ZSH)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:SHELL|SH|BASH|ZSH)\\s*$)",
+          "contentName": "source.shell",
           "patterns": [
             {
               "include": "source.shell"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(HTML)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:HTML)\\s*$)",
-      "contentName": "text.html.basic",
-      "patterns": [
+          }
+        },
         {
-          "include": "text.html.basic"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(SQL)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:SQL)\\s*$)",
+          "contentName": "source.sql",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.sql"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(XML|PLIST|MOBILECONFIG)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:XML|PLIST|MOBILECONFIG)\\s*$)",
-      "contentName": "text.xml",
-      "patterns": [
+          }
+        },
         {
-          "include": "text.xml"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(HTML)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:HTML)\\s*$)",
+          "contentName": "text.html.basic",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "text.html.basic"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(JS|JAVASCRIPT|NODE|JXA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:JS|JAVASCRIPT|NODE|JXA)\\s*$)",
-      "contentName": "source.js",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.js"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(XML|PLIST|MOBILECONFIG)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:XML|PLIST|MOBILECONFIG)\\s*$)",
+          "contentName": "text.xml",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "text.xml"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(TS|TYPESCRIPT)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:TS|TYPESCRIPT)\\s*$)",
-      "contentName": "source.ts",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.ts"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(JS|JAVASCRIPT|NODE|JXA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:JS|JAVASCRIPT|NODE|JXA)\\s*$)",
+          "contentName": "source.js",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.js"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(MARKDOWN|MD)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:MARKDOWN|MD)\\s*$)",
-      "contentName": "text.html.markdown",
-      "patterns": [
+          }
+        },
         {
-          "include": "text.html.markdown"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(TS|TYPESCRIPT)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:TS|TYPESCRIPT)\\s*$)",
+          "contentName": "source.ts",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.ts"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(PYTHON|PY)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:PYTHON|PY)\\s*$)",
-      "contentName": "source.python",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.python"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(MARKDOWN|MD)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:MARKDOWN|MD)\\s*$)",
+          "contentName": "text.html.markdown",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "text.html.markdown"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(RUBY|RB)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:RUBY|RB)\\s*$)",
-      "contentName": "source.ruby",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.ruby"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(PYTHON|PY)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:PYTHON|PY)\\s*$)",
+          "contentName": "source.python",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.python"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(PERL|PL)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:PERL|PL)\\s*$)",
-      "contentName": "source.perl",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.perl"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(RUBY|RB)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:RUBY|RB)\\s*$)",
+          "contentName": "source.ruby",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.ruby"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(SWIFT)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:SWIFT)\\s*$)",
-      "contentName": "source.swift",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.swift"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(PERL|PL)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:PERL|PL)\\s*$)",
+          "contentName": "source.perl",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.perl"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(INI|CONF)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:INI|CONF)\\s*$)",
-      "contentName": "source.ini",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.ini"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(SWIFT)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:SWIFT)\\s*$)",
+          "contentName": "source.swift",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.swift"
             }
-          ]
-        },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
-          "patterns": [
-            {
-              "include": "source.shell"
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
             }
-          ]
-        }
-      }
-    },
-    {
-      "begin": "(<<-?)\\s*(\\\\?['\"]?)(APPLESCRIPT|OSA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
-      "while": "^(?!\\s*(?:APPLESCRIPT|OSA)\\s*$)",
-      "contentName": "source.applescript.shell-heredoc",
-      "patterns": [
+          }
+        },
         {
-          "include": "source.applescript.shell-heredoc"
-        }
-      ],
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.operator.heredoc.shell"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "3": {
-          "name": "entity.name.tag.heredoc.shell"
-        },
-        "4": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "5": {
-          "name": "constant.numeric.file-descriptor.shell"
-        },
-        "6": {
-          "name": "keyword.operator.redirect.shell"
-        },
-        "7": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "8": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "9": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "10": {
-          "name": "punctuation.definition.string.begin.shell"
-        },
-        "11": {
-          "name": "string.quoted.single.shell"
-        },
-        "12": {
-          "name": "punctuation.definition.string.end.shell"
-        },
-        "13": {
-          "name": "variable.other.readwrite.shell"
-        },
-        "14": {
-          "name": "string.unquoted.filename.shell"
-        },
-        "15": {
-          "name": "keyword.operator.pipe.shell"
-        },
-        "16": {
-          "name": "meta.pipeline.command.shell"
-        },
-        "17": {
-          "name": "keyword.operator.list.shell"
-        },
-        "18": {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(INI|CONF)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:INI|CONF)\\s*$)",
+          "contentName": "source.ini",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.ini"
             }
-          ]
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
         },
-        "19": {
-          "name": "comment.line.number-sign.shell"
-        },
-        "20": {
+        {
+          "begin": "\\G(?<=<<|<<-)()\\s*(\\\\?['\"]?)(APPLESCRIPT|OSA)(['\"]?)(?!\\w)(?:(?:\\s*(\\d+)?\\s*(>>?|<<?|>&|&>|>\\||<>&?)\\s*(?:(\\\")(?:(?:[^\"\\\\$]|\\\\.|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*))*)(\\\")|(')([^']*)(')|(\\$\\{[^}]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*)|([^\\t #]+)))?(?:\\s*(?:(\\|(?!\\|)&?)\\s*([^#\\n]*?)|(&&|\\|\\||;|&(?!>))(.*)))?\\s*(#.*)?$|(?!.*\\)\\))(\\s.*)$)",
+          "while": "^(?!\\s*(?:APPLESCRIPT|OSA)\\s*$)",
+          "contentName": "source.applescript.shell-heredoc",
           "patterns": [
             {
-              "include": "source.shell"
+              "include": "source.applescript.shell-heredoc"
             }
-          ]
+          ],
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "3": {
+              "name": "entity.name.tag.heredoc.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "5": {
+              "name": "constant.numeric.file-descriptor.shell"
+            },
+            "6": {
+              "name": "keyword.operator.redirect.shell"
+            },
+            "7": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "8": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "10": {
+              "name": "punctuation.definition.string.begin.shell"
+            },
+            "11": {
+              "name": "string.quoted.single.shell"
+            },
+            "12": {
+              "name": "punctuation.definition.string.end.shell"
+            },
+            "13": {
+              "name": "variable.other.readwrite.shell"
+            },
+            "14": {
+              "name": "string.unquoted.filename.shell"
+            },
+            "15": {
+              "name": "keyword.operator.pipe.shell"
+            },
+            "16": {
+              "name": "meta.pipeline.command.shell"
+            },
+            "17": {
+              "name": "keyword.operator.list.shell"
+            },
+            "18": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            },
+            "19": {
+              "name": "comment.line.number-sign.shell"
+            },
+            "20": {
+              "patterns": [
+                {
+                  "include": "source.shell"
+                }
+              ]
+            }
+          }
         }
-      }
+      ]
     }
   ]
 }

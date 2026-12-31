@@ -14,6 +14,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Changed
 
+- Highlighting shell scripts takes less time: heredocs are now looked for with one pattern instead of one per language.
 - Unquoted heredocs are validated as the shell would expand them: `{"n": $COUNT}` is accepted, and `\\`, `\$` and `` \` `` are unescaped first. Quoted heredocs (`<<'JSON'`) are still validated exactly as written.
 - Diagnostics are cleared when a script is closed.
 - Open scripts are validated again as soon as a `shellHeredoc` setting changes, instead of at the next edit.
