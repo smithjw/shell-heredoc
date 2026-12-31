@@ -8,6 +8,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Added
 
+- SQL queries inside `JSON` heredocs, as in an osquery config, are highlighted.
+- Syntax errors in the SQL queries of an osquery config in a `JSON` heredoc are flagged. This uses the SQLite built into VS Code, so it needs VS Code 1.101 or later. Turn it off with `shellHeredoc.validate.sql`.
 - `NODE` is accepted as a tag for JavaScript heredocs, with highlighting and validation. Thanks [@AdrieanKhisbe](https://github.com/AdrieanKhisbe) for [#12](https://github.com/smithjw/shell-heredoc/pull/12)!
 
 ### Changed

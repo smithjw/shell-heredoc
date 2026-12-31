@@ -38,6 +38,13 @@
                 ]
             },
             {
+                "scopeName": "shell.heredoc.sql-in-json",
+                "path": "./syntaxes/sql-in-json.tmLanguage.json",
+                "injectTo": [
+                    "source.shell"
+                ]
+            },
+            {
                 "scopeName": "source.applescript.shell-heredoc",
                 "path": "./syntaxes/applescript.tmLanguage.json"
             }
@@ -69,6 +76,11 @@
                     "type": "boolean",
                     "default": true,
                     "description": "Validate JavaScript heredocs."
+                },
+                "shellHeredoc.validate.sql": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Validate SQL queries in osquery configs in JSON heredocs. Needs VS Code 1.101 or later."
                 },
                 "shellHeredoc.maxBytes": {
                     "type": "number",

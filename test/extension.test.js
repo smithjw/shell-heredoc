@@ -126,6 +126,21 @@ describe('extension', () => {
         assert.deepStrictEqual(results, []);
     });
 
+    it('checks the SQL inside JSON, with a setting of its own', async () => {
+        const settings = {};
+        const { vscode, published } = loadExtension([script('a.sh', '{"n": , "views": {"v": "SELECT a FORM b c"}}')], settings);
+        const languages = () => published.get('file:///a.sh').map(d => d.message.match(/heredoc:(\w+)/)[1]);
+        await settle();
+        assert.deepStrictEqual(languages(), ['json', 'sql']);
+        for (const [json, sql, expected] of [[false, true, ['sql']], [true, false, ['json']], [false, false, []]]) {
+            settings['shellHeredoc.validate.json'] = json;
+            settings['shellHeredoc.validate.sql'] = sql;
+            vscode.workspace.onDidChangeConfiguration.fire(changed('shellHeredoc'));
+            await settle();
+            assert.deepStrictEqual(languages(), expected);
+        }
+    });
+
     it('accepts shell expansions with the full JSON service', async () => {
         const bodies = ['{"n": $COUNT}', '{"$A": 1, "$B": 2}', '{"n": $COUNT, "a": "b" $EXTRA}', '{"n": 1, $PAIR}', '[$A, ${B:-0}]', '$PAYLOAD'];
         const { published } = loadExtension(bodies.map((b, i) => script(`${i}.sh`, b)));

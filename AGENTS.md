@@ -23,6 +23,8 @@ Adding a new language validator:
 5. Add the highlighting scope mapping in `scripts/build-grammar.mjs` if the tag isn't already highlighted. Add each new tag to `CASES` in `test/grammar.test.js`.
 6. Add tests under `test/`, and a broken block, a valid block and the key to `scripts/smoke.js`.
 
+For a language inside another one, such as the SQL in an osquery config, skip steps 2 and 5 and add its key to `NESTED` in `src/extension.js`. Its validator gets the whole body and finds its own parts of it, as `src/languages/osquery.js` does. SQL is checked with `node:sqlite`, which is part of VS Code from 1.101 and missing before that.
+
 Error-handling convention: let a validator throw only for unexpected/internal failures (e.g. a bundled parser API breaking) — `extension.js` turns a throw into a visible diagnostic so the breakage isn't silent. Catch and translate the parser's *normal* syntax errors into the diagnostic shape above.
 
 Common Tasks:
@@ -35,5 +37,6 @@ Common Tasks:
 Notes:
 - Large heredocs are skipped based on `shellHeredoc.maxBytes`.
 - Toggle validators via settings under `Shell Heredoc`.
+- `syntaxes/sql-in-json.tmLanguage.json` highlights a language inside another one inside the shell. It is written by hand, unlike the grammars that scripts generate.
 - `src/shell.js` is a small shell lexer used to find real heredoc operators (not ones in comments, strings or other heredocs) and the extent of `$...` expansions.
 - `src/body.js` turns a raw body into the text the shell would produce (tabs stripped for `<<-`, escapes and expansions processed when the delimiter is unquoted) and maps diagnostics back to the document. A new validator key needs an entry in its `FILLERS`.

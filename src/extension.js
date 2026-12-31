@@ -11,6 +11,7 @@ const yamlValidator = require('./languages/yaml');
 const xmlValidator = require('./languages/xml');
 const pythonValidator = require('./languages/python');
 const javascriptValidator = require('./languages/javascript');
+const osqueryValidator = require('./languages/osquery');
 
 // Initialize JSON language service once.
 const jsonService = getLanguageService({});
@@ -35,8 +36,12 @@ const HANDLERS = {
     yaml: yamlValidator.validate,
     xml: xmlValidator.validate,
     python: pythonValidator.validate,
-    javascript: javascriptValidator.validate
+    javascript: javascriptValidator.validate,
+    sql: osqueryValidator.validate
 };
+
+// Validator keys for the languages inside another one, by the key of the outer one.
+const NESTED = { json: ['sql'] };
 
 // Cache what each document was last validated against, to avoid redundant work.
 const validatedCache = new Map(); // uri -> revision
@@ -59,29 +64,31 @@ async function validateDoc(doc, collection, force = false) {
     const limit = maxBytes(cfg);
     const blocks = findBlocks(doc);
     for (const b of blocks) {
-        const key = TAG_TO_HANDLER[b.tag];
-        const validator = HANDLERS[key];
-        if (!validator || !enabledFor(cfg, key)) continue;
+        const outer = TAG_TO_HANDLER[b.tag];
+        const keys = [outer, ...(NESTED[outer] ?? [])].filter(key => HANDLERS[key] && enabledFor(cfg, key));
+        if (!keys.length) continue;
         const text = getBlockText(doc, b);
         if (Buffer.byteLength(text, 'utf8') > limit) {
             // Provide informational diagnostic about skipped large block
             const range = new vscode.Range(b.startLine, 0, b.startLine, 0);
-            const d = new vscode.Diagnostic(range, `[heredoc:${key}] skipped validation (exceeds size limit)`, vscode.DiagnosticSeverity.Information);
+            const d = new vscode.Diagnostic(range, `[heredoc:${keys[0]}] skipped validation (exceeds size limit)`, vscode.DiagnosticSeverity.Information);
             diags.push(d);
             continue;
         }
-        try {
-            const results = await validateBody(text, b, key, validator);
-            for (const r of results) {
-                const { start, end } = r.range;
-                const range = new vscode.Range(start.line, start.character, end.line, end.character);
-                const messagePrefix = `[heredoc:${key}] `;
-                const d = new vscode.Diagnostic(range, messagePrefix + r.message, mapSeverity(r.severity));
-                diags.push(d);
+        for (const key of keys) {
+            try {
+                const results = await validateBody(text, b, key, HANDLERS[key]);
+                for (const r of results) {
+                    const { start, end } = r.range;
+                    const range = new vscode.Range(start.line, start.character, end.line, end.character);
+                    const messagePrefix = `[heredoc:${key}] `;
+                    const d = new vscode.Diagnostic(range, messagePrefix + r.message, mapSeverity(r.severity));
+                    diags.push(d);
+                }
+            } catch (err) {
+                const range = new vscode.Range(b.startLine, 0, b.startLine, 0);
+                diags.push(new vscode.Diagnostic(range, `[heredoc:${key}] ${err.message || err}`, vscode.DiagnosticSeverity.Error));
             }
-        } catch (err) {
-            const range = new vscode.Range(b.startLine, 0, b.startLine, 0);
-            diags.push(new vscode.Diagnostic(range, `[heredoc:${key}] ${err.message || err}`, vscode.DiagnosticSeverity.Error));
         }
     }
     // Edited, closed or reconfigured while validating: these results are stale.
