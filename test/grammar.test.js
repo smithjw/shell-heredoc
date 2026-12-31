@@ -109,6 +109,10 @@ describe('highlighting grammar', () => {
         'cat <<JSON >> "$OUT"',
         "cat <<JSON 2> 'a b'",
         'cat <<JSON | jq .',
+        "cat <<'JSON' - \"$1\"",
+        'cat <<JSON > out.json 2>&1',
+        'cat <<JSON >out.json 2>/dev/null',
+        'cat <<\\JSON',
         'value=$(cat <<JSON',
         'value="$(cat <<JSON',
         'value="`cat <<JSON'
@@ -215,6 +219,7 @@ describe('highlighting grammar', () => {
         'echo hi # cat <<JSON && echo',
         'cat <<< JSON',
         'cat <<<JSON && echo ok',
+        '(( x = 1 << JSON ))',
         'echo "a <<JSON"',
         "echo 'a <<JSON; b'"
     ]) {

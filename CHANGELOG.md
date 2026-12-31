@@ -27,6 +27,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Errors in `<<-` heredocs are underlined in the right place when lines are indented with tabs.
 - Highlighting stops at the closing delimiter even when the embedded code leaves a string, bracket or comment open.
 - Heredocs followed by another command, such as `cat <<JSON && next`, are highlighted. So are ones with a redirect followed by a pipe.
+- Heredocs with arguments or a second redirect after the tag, such as `python3 - <<'PY' "$1"` and `cat <<JSON > out 2>&1`, are highlighted. So is `<<\JSON`.
 - `<<JSON` at the end of a quoted string, as in `echo "a <<JSON"`, no longer starts JSON highlighting.
 
 ## [0.3.1]

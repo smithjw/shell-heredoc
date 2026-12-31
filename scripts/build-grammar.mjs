@@ -45,7 +45,8 @@ const beginCaptures = {
     "16": { "name": "meta.pipeline.command.shell" },             // rest of pipeline command
     "17": { "name": "keyword.operator.list.shell" },             // &&, ||, ; or &
     "18": { "patterns": [{ "include": "source.shell" }] },       // the commands after it
-    "19": { "name": "comment.line.number-sign.shell" }           // trailing # comment
+    "19": { "name": "comment.line.number-sign.shell" },          // trailing # comment
+    "20": { "patterns": [{ "include": "source.shell" }] }        // any other rest of the line
 };
 
 function ruleFor(tags, injectedScope) {
@@ -63,12 +64,15 @@ function ruleFor(tags, injectedScope) {
     //   - pipeline: (15) pipe operator (16) rest of pipeline cmd
     //   - command list: (17) operator (18) the rest of the line, highlighted as shell
     // Optional trailing comment: (19)
+    // Or, when the rest of the line is anything else, such as arguments: (20). Not when
+    // it closes arithmetic, where << is a shift: (( x << SH )).
     // Anchor to end of line to avoid spilling onto next lines.
-    const heredoc = String.raw`(<<-?)\s*(['"]?)(${tagAlt})(['"]?)(?!\w)`;
+    const heredoc = String.raw`(<<-?)\s*(\\?['"]?)(${tagAlt})(['"]?)(?!\w)`;
     const redirect = String.raw`(\d+)?\s*(>>?|<<?|>&|&>|>\||<>&?)\s*(?:(\")(?:(?:[^"\\$]|\\.|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*))*)(\")|(')([^']*)(')|(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*)|([^\t #]+))`;
     const pipeline = String.raw`(\|(?!\|)&?)\s*([^#\n]*?)`;
     const list = String.raw`(&&|\|\||;|&(?!>))(.*)`;
-    const begin = String.raw`${heredoc}(?:\s*${redirect})?(?:\s*(?:${pipeline}|${list}))?\s*(#.*)?$`;
+    const known = String.raw`(?:\s*${redirect})?(?:\s*(?:${pipeline}|${list}))?\s*(#.*)?$`;
+    const begin = String.raw`${heredoc}(?:${known}|(?!.*\)\))(\s.*)$)`;
 
     // While: every line up to one holding just the tag. Unlike an `end` pattern, this
     // is checked before the embedded grammar sees the line, so code that leaves a
