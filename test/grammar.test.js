@@ -54,6 +54,13 @@ const CASES = {
     APPLESCRIPT: APPLESCRIPT_CASE, OSA: APPLESCRIPT_CASE
 };
 
+// Injected scopes that VS Code has a grammar for out of the box. The ones above come from
+// tm-grammars, which has far more, so a scope that users don't have still passes them.
+const BUILT_IN = [
+    'source.js', 'source.json', 'source.python', 'source.shell', 'source.sql', 'source.ts', 'source.yaml',
+    'text.html.basic', 'text.html.markdown', 'text.xml'
+];
+
 describe('highlighting grammar', () => {
     let grammar;
     before(async () => { grammar = await loadShellGrammar(); });
@@ -88,9 +95,18 @@ describe('highlighting grammar', () => {
 
     it('covers every tag in the grammar, and every validated tag', () => {
         const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
-        const tags = patterns.flatMap(p => p.while.match(/\(\?:([A-Z|]+)\)/)[1].split('|'));
+        const tags = patterns.flatMap(p => p.while.match(/\(\?:([\w|]+)\)/)[1].split('|'));
         assert.deepStrictEqual(tags.sort(), Object.keys(CASES).sort());
         assert.deepStrictEqual(Object.keys(TAG_TO_HANDLER).filter(tag => !tags.includes(tag)), []);
+    });
+
+    it('injects only grammars that users have', () => {
+        const { patterns } = require('../syntaxes/shell-heredoc-injections.tmLanguage.json');
+        const available = [...BUILT_IN, ...contributes.grammars.map(g => g.scopeName)];
+        assert.ok(patterns.length > 0);
+        assert.deepStrictEqual(patterns.map(p => p.contentName).filter(scope => !available.includes(scope)), [],
+            'Nothing would be highlighted: a plain VS Code has no grammar for these scopes. Bundle one, as syntaxes/applescript.tmLanguage.json is '
+            + '(scope ending in .shell-heredoc, contributed in package.json, with its licence). Add to BUILT_IN only a scope that VS Code itself ships.');
     });
 
     for (const opener of [

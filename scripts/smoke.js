@@ -7,8 +7,12 @@
 //
 // Usage: node scripts/smoke.js [path to extension.js], default dist/extension.js
 const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const Module = require('module');
+const { fakeDoc } = require('../test/helpers');
+const samples = require('../test/samples');
 
 let captured = [];
 const disposable = { dispose() {} };
@@ -41,64 +45,53 @@ Module._load = function (request) {
     return origLoad.apply(this, arguments);
 };
 
-const fakeDoc = (name, blocks) => {
-    const lines = blocks.flat();
-    return {
-        languageId: 'shellscript',
-        version: 1,
-        uri: { toString: () => `file:///${name}.sh` },
-        lineCount: lines.length,
-        lineAt: (i) => ({ text: lines[i] })
-    };
+// Both scripts hold one heredoc per validator, from the samples the unit tests use.
+const languages = Object.entries(samples);
+const scriptOf = (name, body) => {
+    const starts = {}; // validator key -> line its heredoc opens on
+    const lines = [];
+    for (const [key, sample] of languages) {
+        starts[key] = lines.length;
+        lines.push(`cat <<${sample.tag}`, ...sample[body], sample.tag);
+    }
+    return { doc: fakeDoc(lines.join('\n'), { uri: { toString: () => `file:///${name}.sh` } }), starts };
 };
 
-const broken = fakeDoc('broken', [
-    ['cat <<JSON', '{"a": }', 'JSON'], // json-languageservice has conditional requires
-    ['cat <<YAML', 'a: [1, 2', 'YAML'],
-    ['cat <<XML', '<a><b></a>', 'XML'],
-    ['cat <<PY', 'def f(:', 'PY'],
-    ['cat <<JS', 'const x = ;', 'JS']
-]);
-const LANGUAGES = ['json', 'yaml', 'xml', 'python', 'javascript'];
-
-// A parser that rejects everything would satisfy the checks on the broken script.
-const valid = fakeDoc('valid', [
-    ['cat <<JSON', '{"a": [1, null]}', 'JSON'],
-    ['cat <<YAML', 'a: !Ref B', 'b: [1, 2]', 'YAML'],
-    ['cat <<XML', '<a><b c="1"/></a>', 'XML'],
-    ['cat <<PY', 'def f(x: int = 1) -> int:', '    return x', 'PY'],
-    ['cat <<JS', 'const x = await f?.();', 'JS']
-]);
-
 const bundlePath = path.resolve(process.argv[2] ?? path.join(__dirname, '..', 'dist', 'extension.js'));
-if (!require('fs').existsSync(bundlePath)) {
-    console.error(`smoke: ${bundlePath} not found — run \`pnpm run build\` first`);
+if (!fs.existsSync(bundlePath)) {
+    console.error(`smoke: ${bundlePath} not found — run \`mise run build\` first`);
     process.exit(1);
 }
 // Non-English locale: pyright must still report in English (only en-us strings are bundled).
 delete process.env.VSCODE_NLS_CONFIG;
 process.env.LANG = 'ja';
-const ext = require(bundlePath);
+// Load a copy with nothing around it, neither node_modules nor other files in dist/, so
+// that anything the bundle is missing fails here and not for users.
+const alone = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-'));
+process.on('exit', () => fs.rmSync(alone, { recursive: true }));
+fs.copyFileSync(bundlePath, path.join(alone, 'extension.js'));
+const ext = require(path.join(alone, 'extension.js'));
 
 // Drive validateDoc directly so the check is deterministic (no debounce timer).
 const collection = vscodeStub.languages.createDiagnosticCollection();
 (async () => {
-    await ext.validateDoc(broken, collection, true);
+    const broken = scriptOf('broken', 'broken');
+    await ext.validateDoc(broken.doc, collection, true);
     const messages = captured.map(d => d.message);
 
-    // A validator that fails to inline throws inside validate(); extension.js turns
-    // that into a "[heredoc:<lang>] Cannot find module ..." diagnostic — which would
-    // otherwise satisfy the per-language substring checks below. Fail hard on it.
-    const loadFailure = messages.find(m => /Cannot find module|is not a function|is not defined/.test(m));
-    assert.ok(!loadFailure, `bundle emitted a load-failure diagnostic (a parser is not inlined): ${loadFailure}`);
-
-    for (const language of LANGUAGES) {
-        assert.ok(messages.some(m => m.includes(`[heredoc:${language}]`)), `bundle produced no ${language} diagnostic (its parser is not inlined?)`);
+    assert.ok(languages.length > 0, 'no samples');
+    for (const [key, sample] of languages) {
+        const found = captured.find(d => d.message.startsWith(`[heredoc:${key}]`));
+        assert.ok(found, `bundle produced no ${key} diagnostic`);
+        // extension.js reports a validator that throws, such as one whose parser isn't
+        // in the bundle, on the first line. The samples' errors are further down.
+        assert.strictEqual(found.range.start.line, broken.starts[key] + 1 + sample.errorLine,
+            `${key} failed instead of reporting the syntax error (its parser is not inlined?): ${found.message}`);
     }
     assert.ok(messages.includes('[heredoc:python] Expected expression'), 'Python diagnostics are not in English (pyright locale stripping in scripts/build.mjs broken?)');
 
     captured = undefined;
-    await ext.validateDoc(valid, collection, true);
+    await ext.validateDoc(scriptOf('valid', 'valid').doc, collection, true);
     assert.deepStrictEqual(captured?.map(d => d.message), [], 'bundle flagged valid heredocs');
 
     console.log(`smoke: bundle OK — ${messages.length} diagnostics:`);

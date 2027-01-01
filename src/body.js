@@ -135,6 +135,7 @@ function isBetter(a, b) {
 async function validateBody(raw, block, key, validate) {
     const pieces = splitBody(raw, block);
     const fillers = FILLERS[key];
+    if (!fillers) throw new Error(`"${key}" has no entry in FILLERS (src/body.js), so $expansions can't be validated`);
     const run = async (choices) => {
         const { text, toRaw } = render(pieces, p => fillers[choices.get(p.id) ?? 0](p.id));
         const results = await validate(text);
