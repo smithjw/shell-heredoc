@@ -35,6 +35,11 @@ description = "Run test suite"
 run = "pnpm test"
 depends = ["install"]
 
+[tasks.smoke]
+description = "Build, then test the bundle that users get"
+run = "pnpm run smoke"
+depends = ["build"]
+
 [tasks.clean]
 description = "Clean build artifacts"
 run = "pnpm run clean"

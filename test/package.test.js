@@ -27,7 +27,7 @@ describe('package', () => {
         try {
             execFileSync(process.execPath, [path.join(root, 'scripts', 'build-grammar.mjs')], { cwd });
             assert.ok(fs.readFileSync(path.join(cwd, file), 'utf8') === fs.readFileSync(path.join(root, file), 'utf8'),
-                `${file} is generated. Change scripts/build-grammar.mjs instead of editing it, then run \`pnpm run build\`.`);
+                `${file} is generated. Change scripts/build-grammar.mjs instead of editing it, then run \`mise run build\`.`);
         } finally {
             fs.rmSync(cwd, { recursive: true });
         }

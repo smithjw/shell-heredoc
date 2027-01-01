@@ -1,5 +1,5 @@
 // scripts/build-grammar.mjs
-// Usage: pnpm run build:grammar (or node scripts/build-grammar.mjs)
+// Usage: mise run build (or node scripts/build-grammar.mjs)
 
 import fs from 'node:fs';
 import path from 'node:path';

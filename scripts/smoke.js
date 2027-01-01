@@ -59,7 +59,7 @@ const scriptOf = (name, body) => {
 
 const bundlePath = path.resolve(process.argv[2] ?? path.join(__dirname, '..', 'dist', 'extension.js'));
 if (!fs.existsSync(bundlePath)) {
-    console.error(`smoke: ${bundlePath} not found — run \`pnpm run build\` first`);
+    console.error(`smoke: ${bundlePath} not found — run \`mise run build\` first`);
     process.exit(1);
 }
 // Non-English locale: pyright must still report in English (only en-us strings are bundled).
